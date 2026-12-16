@@ -1,0 +1,6 @@
+---
+layout: base.njk
+---
+{% set post = { date: page.date, url: page.url, data: { titulo: titulo, humor: humor, ouvindo: ouvindo, tags: tags } } %}
+{% set conteudo = content %}
+{% include "corpo-post.njk" %}

@@ -1,0 +1,13 @@
+---
+layout: base.njk
+pagination:
+  data: collections.etiquetas
+  size: 1
+  alias: etiqueta
+permalink: "/assunto/{{ etiqueta.chave }}/"
+eleventyComputed:
+  titulo: "{{ etiqueta.nome }}"
+---
+<h1>{{ etiqueta.nome }}</h1>
+{% set lista = etiqueta.posts %}
+{% include "lista-posts.njk" %}

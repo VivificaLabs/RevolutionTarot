@@ -1,5 +1,6 @@
 export const SITE_URL = 'https://www.revolutiontarot.com'
 export const REVOLEITURAS_URL = 'https://revoleituras.revolutiontarot.com'
+export const BLOG_URL = 'https://blog.revolutiontarot.com'
 
 // Link de agendamento via WhatsApp (substitui o formulário #agendar)
 export const WHATSAPP_AGENDAR_URL =

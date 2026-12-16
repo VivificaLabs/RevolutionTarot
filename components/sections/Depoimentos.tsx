@@ -84,8 +84,8 @@ export default function Depoimentos() {
   const d = DEPOIMENTOS[ativo]
 
   return (
-    <section id="depoimentos">
-      <div style={{ maxWidth: 1300, margin: '0 auto', padding: 'clamp(60px, 8vw, 96px) clamp(16px, 4vw, 48px)' }}>
+    <section id="depoimentos" className="secao-tela">
+      <div style={{ maxWidth: 1300, margin: '0 auto', padding: 'clamp(40px, 6vw, 72px) clamp(16px, 4vw, 48px)' }}>
         <SectionLabel text="O que dizem" num="// 03" />
 
         <div style={{

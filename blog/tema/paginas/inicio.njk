@@ -1,0 +1,22 @@
+---
+layout: base.njk
+pagination:
+  data: collections.posts
+  size: 8
+  alias: lista
+  generatePageOnEmptyData: true
+permalink: "/{% if pagination.pageNumber > 0 %}pagina/{{ pagination.pageNumber + 1 }}/{% endif %}index.html"
+---
+{% set naLista = true %}
+{% for post in lista %}
+{% set conteudo = post.content %}
+{% include "corpo-post.njk" %}
+{% else %}
+<p>Nenhum post ainda. Volte logo!</p>
+{% endfor %}
+{% if pagination.pages.length > 1 %}
+<nav class="paginas" aria-label="Páginas">
+  {% if pagination.href.previous %}<a href="{{ pagination.href.previous }}">&laquo; mais novos</a>{% endif %}
+  {% if pagination.href.next %}<a href="{{ pagination.href.next }}">mais antigos &raquo;</a>{% endif %}
+</nav>
+{% endif %}

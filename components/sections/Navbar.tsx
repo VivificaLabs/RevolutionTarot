@@ -2,20 +2,20 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { REVOLEITURAS_URL, WHATSAPP_AGENDAR_URL } from '@/lib/contato'
+import { BLOG_URL, WHATSAPP_AGENDAR_URL } from '@/lib/contato'
 
+// Mesma ordem das seções da página
 const NAV_LINKS = [
+  { label: 'A Tarologa',  href: '#tarologa'    },
   { label: 'Catálogo',    href: '#catalogo'    },
   { label: 'O que dizem', href: '#depoimentos' },
   { label: 'Agende já',   href: WHATSAPP_AGENDAR_URL },
-  { label: 'A Tarologa',  href: '#tarologa'    },
+  { label: 'Blog',        href: BLOG_URL, novaAba: true },
   { label: 'FAQ',         href: '#faq'         },
-  { label: 'Blog',        href: '#blog'        },
   { label: 'Produtos',    href: '#produtos'    },
-  { label: 'Revoleituras', href: REVOLEITURAS_URL, newPageIcon: true },
 ]
 
-function IconExternalLink() {
+function IconNovaAba() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" style={{ display: 'inline-block', width: 11, height: 11, marginLeft: 5, verticalAlign: '-1px', fill: 'none', stroke: 'currentColor', strokeWidth: 2.5 }}>
       <path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" />
@@ -76,9 +76,8 @@ export default function Navbar() {
     <nav style={{
       position: 'fixed', top: 0, left: 0, right: 0,
       zIndex: 200,
-      padding: 'clamp(12px, 2vw, 24px) clamp(16px, 4vw, 40px)',
-      height: 'auto',
-      minHeight: 64,
+      padding: '0 clamp(16px, 4vw, 40px)',
+      height: 64,
       display: 'flex',
       justifyContent: 'space-between',
       alignItems: 'center',
@@ -108,9 +107,9 @@ export default function Navbar() {
         listStyle: 'none',
         alignItems: 'center'
       }} className="navbar-desktop">
-        {NAV_LINKS.map(({ label, href, newPageIcon }) => (
+        {NAV_LINKS.map(({ label, href, novaAba }) => (
           <li key={href}>
-            <a href={href} {...(href.startsWith('http') && { target: '_blank', rel: 'noopener noreferrer' })} aria-label={newPageIcon ? `${label} (abre em nova aba)` : undefined} style={{
+            <a href={href} {...(href.startsWith('http') && { target: '_blank', rel: 'noopener noreferrer' })} aria-label={novaAba ? `${label} (abre em nova aba)` : undefined} style={{
               fontSize: '0.62rem',
               fontWeight: 400,
               letterSpacing: '0.12em',
@@ -124,7 +123,7 @@ export default function Navbar() {
             onMouseLeave={e => (e.currentTarget.style.color = 'var(--muted)')}
             >
               {label}
-              {newPageIcon && <IconExternalLink />}
+              {novaAba && <IconNovaAba />}
             </a>
           </li>
         ))}
@@ -181,6 +180,7 @@ export default function Navbar() {
           onClick={() => setMenuOpen(true)}
           style={{
             flexDirection: 'column',
+            justifyContent: 'center',
             gap: 5,
             background: 'none',
             border: 'none',
@@ -215,12 +215,11 @@ export default function Navbar() {
           height: '100vh',
         }}>
           <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 16 }}>
-            {NAV_LINKS.map(({ label, href, newPageIcon }) => (
+            {NAV_LINKS.map(({ label, href, novaAba }) => (
               <li key={href}>
                 <a
                   href={href}
-                  {...(href.startsWith('http') && { target: '_blank', rel: 'noopener noreferrer' })}
-                  aria-label={newPageIcon ? `${label} (abre em nova aba)` : undefined}
+                  {...(href.startsWith('http') && { target: '_blank', rel: 'noopener noreferrer' })} aria-label={novaAba ? `${label} (abre em nova aba)` : undefined}
                   onClick={closeMenu}
                   style={{
                     fontSize: '0.9rem',
@@ -234,7 +233,7 @@ export default function Navbar() {
                     borderBottom: '1px solid rgba(0,245,212,0.15)',
                   }}>
                   {label}
-                  {newPageIcon && <IconExternalLink />}
+                  {novaAba && <IconNovaAba />}
                 </a>
               </li>
             ))}

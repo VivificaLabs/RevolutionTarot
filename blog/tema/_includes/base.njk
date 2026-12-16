@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if titulo %}{{ titulo }} ~ {% endif %}{{ site.nome }}</title>
+<meta name="description" content="{{ site.descricao }}">
+<link rel="icon" href="/estatico/lua.svg" type="image/svg+xml">
+<link rel="alternate" type="application/atom+xml" title="{{ site.nome }}" href="/feed.xml">
+<link rel="stylesheet" href="/estatico/estilo.css">
+<script src="/estatico/blog.js" defer></script>
+</head>
+<body>
+<div id="pagina">
+  <header id="topo">
+    <a class="nome" href="/">{{ site.nome }}</a>
+    <p>{{ site.descricao }}</p>
+  </header>
+
+  <nav id="menu" aria-label="Menu">
+    <a href="/">início</a>
+    <a href="/arquivo/">arquivo</a>
+    <a href="/feed.xml">rss</a>
+  </nav>
+
+  <div id="colunas">
+    <main>
+      {{ content | safe }}
+    </main>
+
+    <aside>
+      <section class="caixa">
+        <h2>quem sou eu</h2>
+        <div class="dentro">
+          <img class="avatar" src="{{ site.avatar }}" alt="" width="96" height="96">
+          <p>{{ site.sobre }}</p>
+        </div>
+      </section>
+
+      {% if agorinha.campos %}
+      <section class="caixa menta">
+        <h2>agorinha{% if agorinha.atualizado %} <time class="atualizado" datetime="{{ agorinha.atualizado }}">{{ agorinha.atualizado | curta }}</time>{% endif %}</h2>
+        <div class="dentro">
+          {% for campo, valor in agorinha.campos %}
+          {% if valor %}<p><b>{{ campo }}:</b> {{ valor }}</p>{% endif %}
+          {% endfor %}
+        </div>
+      </section>
+      {% endif %}
+
+      <section class="caixa">
+        <h2>arquivo</h2>
+        <ul class="dentro">
+          {% for mes in collections.meses %}
+          <li><a href="/arquivo/{{ mes.chave }}/">{{ mes.nome }}</a> ({{ mes.posts.length }})</li>
+          {% endfor %}
+        </ul>
+      </section>
+
+      {% if collections.etiquetas.length %}
+      <section class="caixa menta">
+        <h2>assuntos</h2>
+        <ul class="dentro">
+          {% for e in collections.etiquetas %}
+          <li><a href="/assunto/{{ e.chave }}/">{{ e.nome }}</a> ({{ e.posts.length }})</li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+    </aside>
+  </div>
+
+  <footer>
+    feito com carinho e html
+  </footer>
+</div>
+</body>
+</html>
