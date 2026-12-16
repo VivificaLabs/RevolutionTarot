@@ -1,0 +1,22 @@
+---
+permalink: /feed.xml
+---
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="pt-BR">
+  <title>{{ site.nome }}</title>
+  <subtitle>{{ site.descricao }}</subtitle>
+  <link href="{{ site.url }}/feed.xml" rel="self"/>
+  <link href="{{ site.url }}/"/>
+  <id>{{ site.url }}/</id>
+  <updated>{% if collections.posts.length %}{{ collections.posts[0].date | iso }}{% else %}1970-01-01T00:00:00Z{% endif %}</updated>
+  <author><name>{{ site.assinatura }}</name></author>
+  {%- for post in collections.posts | head(20) %}
+  <entry>
+    <title>{{ post.data.titulo }}</title>
+    <link href="{{ site.url }}{{ post.url }}"/>
+    <id>{{ site.url }}{{ post.url }}</id>
+    <updated>{{ post.date | iso }}</updated>
+    <content type="html">{{ post.content | absoluto(site.url) | escape }}</content>
+  </entry>
+  {%- endfor %}
+</feed>

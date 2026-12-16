@@ -1,0 +1,13 @@
+---
+layout: base.njk
+pagination:
+  data: collections.meses
+  size: 1
+  alias: mes
+permalink: "/arquivo/{{ mes.chave }}/"
+eleventyComputed:
+  titulo: "{{ mes.nome }}"
+---
+<h1>{{ mes.nome }}</h1>
+{% set lista = mes.posts %}
+{% include "lista-posts.njk" %}

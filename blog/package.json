@@ -1,0 +1,14 @@
+{
+  "name": "blog",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "eleventy --serve",
+    "build": "eleventy",
+    "novo": "node novo-post.js"
+  },
+  "dependencies": {
+    "@11ty/eleventy": "^3.1.8",
+    "@fontsource/silkscreen": "^5.3.1"
+  }
+}

@@ -1,0 +1,11 @@
+---
+layout: base.njk
+titulo: arquivo
+permalink: /arquivo/
+---
+<h1>arquivo</h1>
+{% for mes in collections.meses %}
+<h2 class="mes"><a href="/arquivo/{{ mes.chave }}/">{{ mes.nome }}</a></h2>
+{% set lista = mes.posts %}
+{% include "lista-posts.njk" %}
+{% endfor %}
