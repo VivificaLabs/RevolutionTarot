@@ -208,10 +208,6 @@ body::after {
     letter-spacing: -0.01em;
   }
 
-  section {
-    padding: clamp(40px, 8vw, 60px) clamp(16px, 4vw, 24px);
-  }
-
   a[href*="wa.me"],
   button {
     min-height: 40px;
@@ -223,22 +219,21 @@ body::after {
   }
 }
 
-/* Tablet (768px - 1024px) */
-@media (min-width: 768px) and (max-width: 1024px) {
-  section {
-    padding: clamp(60px, 6vw, 80px) clamp(24px, 5vw, 40px);
-  }
-}
-
 /* Desktop (> 1024px) */
 @media (min-width: 1025px) {
-  section {
-    padding: 96px 48px;
-  }
-
   body {
     cursor: crosshair;
   }
+}
+
+/* Seção que ocupa pelo menos uma tela (descontando o menu fixo de 64px), com o conteúdo centralizado na altura.
+   O espaçamento interno fica na div de dentro de cada seção, para não somar dois paddings */
+.secao-tela {
+  min-height: calc(100vh - 64px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  scroll-margin-top: 64px;
 }
 
 /* ── UTILITY CLASSES PARA RESPONSIVIDADE ── */
