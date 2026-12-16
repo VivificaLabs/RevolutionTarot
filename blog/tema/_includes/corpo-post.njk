@@ -1,0 +1,16 @@
+{# Recebe "post" (item da coleção) e "naLista" (true na página inicial). #}
+<article class="post">
+  <p class="data">{{ post.date | porExtenso }}</p>
+  {% if naLista %}
+  <h2><a href="{{ post.url }}">{{ post.data.titulo }}</a></h2>
+  {% else %}
+  <h1>{{ post.data.titulo }}</h1>
+  {% endif %}
+  <div class="texto">{{ conteudo | safe }}</div>
+  <div class="rodape">
+    {% if post.data.humor %}<span><b>humor:</b> {{ post.data.humor }}</span>{% endif %}
+    {% if post.data.ouvindo %}<span><b>ouvindo:</b> {{ post.data.ouvindo }}</span>{% endif %}
+    {% set tags = post | tagsDe %}
+    {% if tags.length %}<span><b>assuntos:</b> {% for t in tags %}<a href="/assunto/{{ t | slugify }}/">{{ t }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</span>{% endif %}
+  </div>
+</article>

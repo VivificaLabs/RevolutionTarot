@@ -1,0 +1,80 @@
+# Blog
+
+O blog fica na pasta `blog/` do repositório do Revolution Tarot, separado do site principal. Rode todos os comandos abaixo de dentro dela (`cd blog`).
+
+## Escrever um post
+
+```sh
+npm run novo "Título do post"
+```
+
+Isso cria `posts/AAAA-MM-DD-titulo-do-post.md`. Você também pode criar o arquivo na mão, só com a data (`2026-12-15.md`) ou com data e título. O cabeçalho é opcional:
+
+```md
+---
+titulo: "Meu dia hoje"
+humor: "com sono"
+ouvindo: "Pitty - Equalize"
+tags: ["vida", "música"]
+---
+
+Texto do post.
+```
+
+Use aspas nos campos, para que dois-pontos e outros símbolos não deem erro.
+
+Imagens vão na pasta `imagens` e entram no post assim: `![descrição](/imagens/foto.jpg)`
+
+Para publicar:
+
+```sh
+git add .
+git commit -m "post: meu dia hoje"
+git push
+```
+
+Escolha bem o nome do arquivo antes de publicar: ele vira o endereço do post, e renomear depois quebra links antigos.
+
+## Ver no computador
+
+```sh
+npm install   # só na primeira vez
+npm run dev
+```
+
+Abra http://localhost:8080.
+
+## Caixa "agorinha"
+
+A caixa "agorinha" da barra lateral vem do arquivo `agorinha.json`:
+
+```json
+{
+  "atualizado": "2026-12-16",
+  "campos": {
+    "humor": "com sono",
+    "lendo": "Torto Arado"
+  }
+}
+```
+
+- `atualizado` é a data que aparece ao lado do título (AAAA-MM-DD). Lembre de mudar quando atualizar.
+- Em `campos`, cada linha vira um item, na mesma ordem. Para criar um item, adicione uma linha. Para tirar, apague a linha. Para renomear, troque o texto antes dos dois-pontos.
+- Itens com texto vazio (`""`) não aparecem.
+- Cuidado com a vírgula: todas as linhas de `campos` terminam com vírgula, menos a última.
+
+## Personalizar
+
+- Nome, descrição, "quem sou eu" e avatar: `site.json`
+- Cores: começo de `tema/estatico/estilo.css`
+- Estrutura das páginas: `tema/`
+
+## Publicação na Vercel
+
+O blog é um projeto próprio na Vercel, separado do site principal, mas no mesmo repositório. Para criar, só uma vez:
+
+1. Na Vercel, **Add New → Project** e escolha o repositório do Revolution Tarot.
+2. Em **Root Directory**, escolha `blog`. O resto (build e pasta `_site`) vem do `vercel.json`.
+3. Em **Settings → Domains**, adicione `blog.revolutiontarot.com`.
+
+Depois disso, cada `git push` publica o blog sozinho.

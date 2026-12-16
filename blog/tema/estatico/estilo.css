@@ -1,0 +1,92 @@
+/* Troque as cores do blog inteiro aqui. Lavanda com detalhes em menta, na linha do Revolution Tarot. */
+:root {
+  --lavanda: #9d80ec;
+  --lavanda-forte: #5b3fa8;
+  --lavanda-claro: #e9e1fc;
+  --lavandinha: #f7f3ff;
+  --menta: #8fe3d3;
+  --menta-forte: #2a9d8a;
+  --menta-claro: #e3f8f4;
+  --texto: #2d2142;
+  --branco: #fff;
+  --pixel: "Silkscreen", "Courier New", monospace;
+}
+
+@font-face { font-family: Silkscreen; src: url(fontes/silkscreen-latin-400-normal.woff2); font-weight: 400; font-display: swap; }
+@font-face { font-family: Silkscreen; src: url(fontes/silkscreen-latin-700-normal.woff2); font-weight: 700; font-display: swap; }
+
+* { box-sizing: border-box; }
+html { background: var(--lavanda-claro) url(fundo.svg) 0 0 / 64px; scrollbar-color: var(--lavanda) var(--lavandinha); }
+body { margin: 0; padding: 20px 10px; color: var(--texto); font: 12px/1.6 Verdana, Tahoma, Geneva, sans-serif; }
+a { color: var(--lavanda-forte); }
+a:hover { background: var(--menta); color: var(--texto); text-decoration: none; }
+:focus-visible { outline: 2px dashed var(--lavanda-forte); outline-offset: 2px; }
+::selection { background: var(--menta); color: var(--texto); }
+img { max-width: 100%; height: auto; }
+
+#pagina { max-width: 900px; margin: 0 auto; background: var(--branco); border: 2px solid var(--lavanda); outline: 4px solid var(--branco); box-shadow: 8px 8px 0 rgba(91,63,168,0.18); }
+
+#topo { padding: 34px 20px 46px; text-align: center; background: url(renda.svg) bottom / 32px 16px repeat-x, repeating-linear-gradient(90deg, #8a6ae4 0 16px, var(--lavanda) 16px 32px); }
+#topo .nome { font: 700 44px/1.1 var(--pixel); color: var(--branco); text-decoration: none; text-shadow: 3px 3px 0 var(--lavanda-forte); overflow-wrap: anywhere; }
+#topo .nome:hover { background: none; color: var(--menta); }
+#topo p { display: table; margin: 12px auto 0; padding: 1px 10px; background: var(--menta); }
+
+#menu { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 10px; border-bottom: 1px dashed var(--lavanda); }
+#menu a { padding: 3px 12px; font: 13px/1.5 var(--pixel); text-decoration: none; background: var(--lavandinha); border: 1px solid var(--lavanda); }
+#menu a:hover { background: var(--menta); }
+
+#colunas { display: flex; flex-direction: row-reverse; gap: 20px; padding: 18px; }
+main { flex: 1; min-width: 0; }
+aside { flex: 0 0 185px; }
+
+h1, main h2 { margin: 0 0 10px; font: 700 20px/1.25 var(--pixel); color: var(--lavanda-forte); overflow-wrap: anywhere; }
+main .mes { margin-top: 20px; font-size: 15px; }
+
+.caixa { margin-bottom: 16px; border: 1px solid var(--lavanda); background: var(--lavandinha); }
+.caixa h2 { margin: 0; padding: 3px 8px; font: 400 13px/1.5 var(--pixel); background: var(--lavanda-claro); border-bottom: 1px solid var(--lavanda); }
+.caixa.menta { background: var(--menta-claro); border-color: var(--menta-forte); }
+.caixa h2 .atualizado { float: right; font-size: 11px; opacity: .75; }
+.caixa.menta h2 { background: var(--menta); border-color: var(--menta-forte); }
+.dentro { margin: 0; padding: 8px; font-size: 11px; overflow-wrap: anywhere; }
+.dentro p { margin: 0 0 4px; }
+ul.dentro { padding-left: 26px; list-style-image: url(estrela-mini.svg); }
+.avatar { display: block; width: 96px; height: 96px; margin: 4px auto 10px; object-fit: cover; background: var(--branco); border: 1px dashed var(--lavanda); }
+
+.post { margin-bottom: 30px; }
+.post .data { margin: 0 0 8px; padding-bottom: 2px; font-size: 11px; border-bottom: 1px dashed var(--lavanda); }
+.post h1, .post h2 { padding-left: 28px; background: url(lua.svg) 0 3px / 20px no-repeat; }
+.post h2 a { text-decoration: none; }
+.texto { overflow-wrap: anywhere; }
+.texto h2, .texto h3 { padding: 0; background: none; font-size: 15px; }
+.texto ul { list-style-image: url(estrela-mini.svg); }
+.texto blockquote { margin: 12px 0; padding: 6px 12px; background: var(--menta-claro); border: 1px dashed var(--menta-forte); }
+.texto blockquote p { margin: 0; }
+.texto img { padding: 4px; border: 1px solid var(--lavanda); }
+.texto figure { margin: 16px 0; text-align: center; }
+.texto figure img { display: block; margin: 0 auto; }
+.texto figcaption { margin-top: 4px; font-size: 11px; font-style: italic; color: var(--lavanda-forte); }
+.texto mark { padding: 0 2px; }
+.texto code { padding: 0 3px; background: var(--lavandinha); }
+.texto pre { overflow-x: auto; padding: 8px; background: var(--lavandinha); border: 1px solid var(--lavanda-claro); }
+.rodape { display: flex; flex-wrap: wrap; gap: 2px 16px; padding: 6px 10px; font-size: 11px; background: var(--lavandinha); border: 1px solid var(--lavanda-claro); }
+.rodape:not(:has(*)) { display: none; }
+
+.lista-posts { margin: 0; padding: 0; list-style: none; }
+.lista-posts li { padding: 4px 0; border-bottom: 1px dashed var(--lavanda-claro); }
+.lista-posts span { margin-right: 8px; }
+.paginas { display: flex; justify-content: space-between; }
+
+
+footer { padding: 10px; text-align: center; font-size: 11px; background: var(--lavanda-claro); border-top: 1px solid var(--lavanda); }
+
+.brilho { position: fixed; z-index: 9; width: 10px; height: 10px; background: url(brilho.svg) center / contain; pointer-events: none; animation: cair .8s steps(8) forwards; }
+@keyframes cair { to { transform: translateY(28px); opacity: 0; } }
+
+@media (max-width: 640px) {
+  body { padding: 8px 6px; font-size: 14px; }
+  #pagina { box-shadow: none; }
+  #topo .nome { font-size: 30px; }
+  #colunas { flex-direction: column; padding: 14px 12px; }
+  aside { flex-basis: auto; }
+  .dentro, .rodape, .post .data, footer { font-size: 13px; }
+}
