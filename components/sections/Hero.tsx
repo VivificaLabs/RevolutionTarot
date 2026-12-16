@@ -4,15 +4,14 @@ export default function Hero() {
   return (
     <section id="home" style={{
       minHeight: 'calc(100vh - 64px)',
-      paddingTop: 'clamp(40px, 8vw, 100px)',
-      paddingBottom: 'clamp(40px, 8vw, 80px)',
-      paddingLeft: 'clamp(16px, 4vw, 48px)',
-      paddingRight: 'clamp(16px, 4vw, 48px)',
-      marginTop: 64,
+      padding: 'clamp(32px, 5vw, 64px) clamp(16px, 4vw, 48px)',
+      scrollMarginTop: 64,
       display: 'grid',
-      gridTemplateColumns: 'clamp(1fr, 100%, 1.1fr 0.9fr)',
+      // minmax(0, 1fr) deixa a coluna encolher no celular, sem alargar a página
+      gridTemplateColumns: 'minmax(0, 1fr)',
       gap: 'clamp(32px, 8vw, 64px)',
       alignItems: 'center',
+      alignContent: 'center',
       maxWidth: 1300,
       margin: '64px auto 0',
       position: 'relative',
@@ -156,7 +155,7 @@ export default function Hero() {
         animation: 'fadeUp 0.8s 0.15s ease both',
         position: 'relative', zIndex: 1,
       }}>
-        <div style={{ position: 'relative', width: 380, height: 500 }}>
+        <div style={{ position: 'relative', width: 'min(380px, 100%)', height: 500 }}>
 
           {/* Container externo */}
           <div style={{

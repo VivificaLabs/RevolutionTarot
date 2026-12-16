@@ -13,8 +13,8 @@ const LIST_ITEMS = [
 
 export default function Sobre() {
   return (
-    <section id="tarologa">
-      <div style={{ maxWidth: 1300, margin: '0 auto', padding: 'clamp(60px, 8vw, 96px) clamp(16px, 4vw, 48px)' }}>
+    <section id="tarologa" className="secao-tela">
+      <div style={{ maxWidth: 1300, margin: '0 auto', padding: 'clamp(40px, 6vw, 72px) clamp(16px, 4vw, 48px)' }}>
         <SectionLabel text="A Taróloga" num="// 01" />
 
         <div style={{

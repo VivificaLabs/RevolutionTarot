@@ -5,14 +5,14 @@ import { WHATSAPP_AGENDAR_URL } from '@/lib/contato'
 // Formulário de agendamento (BookingWizard) desativado — agendamento agora via WhatsApp.
 export default function CtaFinal() {
   return (
-    <section id="agendar">
+    <section id="agendar" className="secao-tela">
 
       {/* ── Intro / CTA ──────────────────────────────────────── */}
       <div style={{
         position: 'relative',
         overflow: 'hidden',
         textAlign: 'center',
-        padding: '96px 48px',
+        padding: 'clamp(40px, 6vw, 72px) clamp(16px, 4vw, 48px)',
         borderTop: '1px solid var(--border)',
       }}>
         {/* Glow de fundo */}
