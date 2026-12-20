@@ -53,6 +53,20 @@ npm run dev
 
 Abra http://localhost:8080.
 
+## Testes
+
+```sh
+npm test
+```
+
+Os testes ficam na pasta `testes/` e rodam sozinhos no GitHub a cada PR. São três arquivos:
+
+- `filtros.test.js`: as regras do resumo e da capa da página inicial (`filtros.js`).
+- `paginas.test.js`: monta o blog com posts de mentira e confere a página inicial, a paginação, os posts, o arquivo, os assuntos e o feed.
+- `site-real.test.js`: monta o blog com os posts de verdade e avisa se algum link ou imagem está quebrado, ou se algum post ficou sem página ou sem título. Vale rodar antes de publicar um post.
+
+Ao mudar o jeito como o blog funciona, rode `npm test`. Se algo mudou de propósito, atualize o teste junto.
+
 ## Caixa "agorinha"
 
 A caixa "agorinha" da barra lateral vem do arquivo `agorinha.json`:

@@ -6,6 +6,7 @@ export default {
     return `/${ano}/${mes}/${page.fileSlug}/`;
   },
   eleventyComputed: {
-    titulo: ({ titulo, page }) => String(titulo ?? page.fileSlug.replaceAll("-", " ")),
+    // "||" e não "??": sem título no cabeçalho, o Eleventy entrega "" em vez de undefined.
+    titulo: ({ titulo, page }) => String(titulo || page.fileSlug.replaceAll("-", " ")),
   },
 };

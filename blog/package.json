@@ -5,7 +5,9 @@
   "scripts": {
     "dev": "eleventy --serve",
     "build": "eleventy",
-    "novo": "node novo-post.js"
+    "novo": "node novo-post.js",
+    "test": "node --test",
+    "test:watch": "node --test --watch"
   },
   "dependencies": {
     "@11ty/eleventy": "^3.1.8",

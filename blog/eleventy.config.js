@@ -1,36 +1,10 @@
 import { readFileSync } from "node:fs";
+import { capaDe, resumoDe, tagsDe } from "./filtros.js";
 
 const dataPtBr = (opcoes) => new Intl.DateTimeFormat("pt-BR", { timeZone: "UTC", ...opcoes });
 const porExtenso = dataPtBr({ weekday: "long", day: "numeric", month: "long", year: "numeric" });
 const mesExtenso = dataPtBr({ month: "long", year: "numeric" });
 const curta = dataPtBr({ day: "2-digit", month: "2-digit" });
-
-const tagsDe = (post) => [post.data.tags ?? []].flat().map(String);
-
-const entidades = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
-const semHtml = (html) =>
-  html
-    .replace(/<figure[\s\S]*?<\/figure>/gi, " ") // legendas de foto não entram no resumo
-    .replace(/<\/?(?:p|br|hr|li|ul|ol|h\d|blockquote|div|pre|table|tr|td|th)\b[^>]*>/gi, " ")
-    .replace(/<[^>]+>/g, "")
-    .replace(/&(#x?[0-9a-f]+|\w+);/gi, (tudo, nome) => {
-      if (nome[0] !== "#") return entidades[nome.toLowerCase()] ?? tudo;
-      const hex = nome[1].toLowerCase() === "x";
-      return String.fromCodePoint(parseInt(nome.slice(hex ? 2 : 1), hex ? 16 : 10));
-    })
-    .replace(/\s+/g, " ")
-    .trim();
-
-// Resumo da chamada na página inicial: o campo "resumo" do post ou, se não tiver, o começo do texto.
-const resumoDe = (post, limite = 220) => {
-  if (post.data.resumo) return String(post.data.resumo);
-  const texto = semHtml(post.content ?? "");
-  if (texto.length <= limite) return texto;
-  return texto.slice(0, texto.lastIndexOf(" ", limite)).replace(/[\s,;:.—–-]+$/, "") + "…";
-};
-
-// Foto de capa da chamada: o campo "capa" do post ou, se não tiver, a primeira imagem do texto.
-const capaDe = (post) => post.data.capa || (post.content ?? "").match(/<img[^>]*\ssrc="([^"]+)"/i)?.[1] || "";
 
 export default function (config) {
   config.addWatchTarget("./site.json");
@@ -44,6 +18,7 @@ export default function (config) {
   }));
 
   config.ignores.add("README.md");
+  config.ignores.add("testes/**");
   config.ignores.add("agorinha.json");
   config.addPassthroughCopy("imagens");
   config.addPassthroughCopy({

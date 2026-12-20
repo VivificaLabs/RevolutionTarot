@@ -1,0 +1,96 @@
+import assert from "node:assert/strict";
+import { describe, test } from "node:test";
+import { capaDe, resumoDe, semHtml, tagsDe } from "../filtros.js";
+
+const postCom = (data = {}, content = "") => ({ data, content });
+
+describe("semHtml", () => {
+  test("tira as tags sem deixar espaço sobrando no meio da frase", () => {
+    assert.equal(semHtml("<p>vi o filme <em>Verity</em>. Gostei.</p>"), "vi o filme Verity. Gostei.");
+  });
+
+  test("separa parágrafos, quebras de linha e citações com espaço", () => {
+    assert.equal(semHtml("<p>um<br>dois</p><blockquote><p>três</p></blockquote><p>quatro</p>"), "um dois três quatro");
+  });
+
+  test("ignora fotos e legendas", () => {
+    assert.equal(semHtml('<p>antes</p><figure><img src="/a.jpg"><figcaption>legenda</figcaption></figure><p>depois</p>'), "antes depois");
+  });
+
+  test("converte códigos como &quot; e &#8212; de volta em letras", () => {
+    assert.equal(semHtml("<p>&quot;oi&quot; &amp; tchau &#8212; &#x2728; &lt;3</p>"), '"oi" & tchau — ✨ <3');
+  });
+
+  test("deixa códigos desconhecidos como estão", () => {
+    assert.equal(semHtml("<p>&naoexiste;</p>"), "&naoexiste;");
+  });
+
+  test("não quebra com um código de letra que não existe", () => {
+    assert.equal(semHtml("<p>&#99999999;</p>"), "&#99999999;");
+  });
+});
+
+describe("resumoDe", () => {
+  test("usa o campo resumo quando ele existe", () => {
+    assert.equal(resumoDe(postCom({ resumo: "Meu resumo." }, "<p>Texto longo.</p>")), "Meu resumo.");
+  });
+
+  test("sem resumo, usa o texto inteiro quando ele é curto", () => {
+    assert.equal(resumoDe(postCom({}, "<p>Texto <strong>curto</strong>.</p>")), "Texto curto.");
+  });
+
+  test("sem resumo, corta texto longo no fim de uma palavra e coloca reticências", () => {
+    const palavras = Array.from({ length: 80 }, (_, i) => `palavra${i}`).join(" ");
+    const resumo = resumoDe(postCom({}, `<p>${palavras}</p>`));
+    assert.ok(resumo.endsWith("…"));
+    assert.ok(resumo.length <= 221, `resumo com ${resumo.length} letras`);
+    assert.match(resumo, /palavra\d+…$/, "não pode cortar uma palavra no meio");
+  });
+
+  test("não deixa vírgula ou ponto antes das reticências", () => {
+    const texto = "a".repeat(200) + " fim, " + "b".repeat(50);
+    assert.equal(resumoDe(postCom({}, `<p>${texto}</p>`)), "a".repeat(200) + " fim…");
+  });
+
+  test("corta mesmo quando não há espaço nenhum (ex.: um link enorme)", () => {
+    const resumo = resumoDe(postCom({}, `<p>${"x".repeat(500)}</p>`));
+    assert.equal(resumo, "x".repeat(220) + "…");
+  });
+
+  test("aceita um limite diferente", () => {
+    assert.equal(resumoDe(postCom({}, "<p>um dois três quatro</p>"), 10), "um dois…");
+  });
+
+  test("post sem texto não quebra", () => {
+    assert.equal(resumoDe(postCom()), "");
+    assert.equal(resumoDe({ data: {} }), "");
+  });
+});
+
+describe("capaDe", () => {
+  test("usa o campo capa quando ele existe", () => {
+    assert.equal(capaDe(postCom({ capa: "/imagens/capa.jpg" }, '<img src="/imagens/outra.jpg">')), "/imagens/capa.jpg");
+  });
+
+  test("sem capa, usa a primeira imagem do texto", () => {
+    const html = '<p>oi</p><img width="300" src="/imagens/primeira.jpg"><img src="/imagens/segunda.jpg">';
+    assert.equal(capaDe(postCom({}, html)), "/imagens/primeira.jpg");
+  });
+
+  test("sem capa e sem imagem, não tem foto", () => {
+    assert.equal(capaDe(postCom({}, "<p>só texto</p>")), "");
+    assert.equal(capaDe({ data: {} }), "");
+  });
+
+  test("não confunde data-src com src", () => {
+    assert.equal(capaDe(postCom({}, '<img data-src="/errada.jpg" src="/certa.jpg">')), "/certa.jpg");
+  });
+});
+
+describe("tagsDe", () => {
+  test("aceita lista, texto sozinho ou nada", () => {
+    assert.deepEqual(tagsDe(postCom({ tags: ["a", "b"] })), ["a", "b"]);
+    assert.deepEqual(tagsDe(postCom({ tags: "sozinha" })), ["sozinha"]);
+    assert.deepEqual(tagsDe(postCom({})), []);
+  });
+});
