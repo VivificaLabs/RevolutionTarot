@@ -13,6 +13,8 @@ Isso cria `posts/AAAA-MM-DD-titulo-do-post.md`. Você também pode criar o arqui
 ```md
 ---
 titulo: "Meu dia hoje"
+resumo: "Uma ou duas frases que aparecem na página inicial."
+capa: "/imagens/meu-dia-hoje/capa.jpg"
 humor: "com sono"
 ouvindo: "Pitty - Equalize"
 tags: ["vida", "música"]
@@ -24,6 +26,13 @@ Texto do post.
 Use aspas nos campos, para que dois-pontos e outros símbolos não deem erro.
 
 Imagens vão na pasta `imagens` e entram no post assim: `![descrição](/imagens/foto.jpg)`
+
+### Página inicial
+
+A página inicial não mostra o post inteiro. Ela mostra uma chamada com título, foto de capa e resumo, e o link leva pro post completo. São 10 posts por página, e depois disso aparecem os números das páginas.
+
+- `resumo`: o texto da chamada. Se ficar vazio, entra o começo do post (umas 220 letras).
+- `capa`: a foto da chamada. Se ficar vazia, entra a primeira imagem do post. Se o post não tiver imagem, a chamada fica sem foto.
 
 Para publicar:
 

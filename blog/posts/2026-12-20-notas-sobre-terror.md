@@ -1,5 +1,7 @@
 ---
 titulo: "Notas sobre terror"
+resumo: "E se eu escrevesse um livro? Questionamentos e conclusões (fracas) sobre histórias e terror."
+capa: "imagens/notas-sobre-terror/manifesting.jpg"
 tags: ["escrita", "criatividade"]
 ---
 

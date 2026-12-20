@@ -1,5 +1,7 @@
 ---
 titulo: "Um Lugar (Quase) Silencioso — Um Manifesto"
+resumo: "Sobre uma crise geracional, IA, e estar cansada de escrever para o código."
+capa: "imagens/um-lugar-quase-silencioso/4.jpeg"
 tags: ["escrita", "criatividade", "millenials"]
 ---
 

@@ -1,0 +1,16 @@
+{# Chamada da página inicial: capa, título, resumo e link pro post completo. Recebe "post". #}
+{% set capa = post | capaDe %}
+<article class="post chamada">
+  <p class="data">{{ post.date | porExtenso }}</p>
+  <h2><a href="{{ post.url }}">{{ post.data.titulo }}</a></h2>
+  <div class="chamada-corpo">
+    {% if capa %}
+    <a class="capa" href="{{ post.url }}" tabindex="-1" aria-hidden="true"><img src="{{ capa }}" alt="" loading="lazy"></a>
+    {% endif %}
+    <div>
+      <p class="resumo">{{ post | resumoDe }}</p>
+      <a class="ler-mais" href="{{ post.url }}">continuar lendo &raquo;</a>
+    </div>
+  </div>
+  {% include "rodape-post.njk" %}
+</article>
