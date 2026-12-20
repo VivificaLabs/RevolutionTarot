@@ -22,7 +22,7 @@ O que eu lembro é: eu tinha lido dias antes uma história do Cebolinha e do Cas
 Nascia ali minha primeira fanfic, eu acho.
 
 <figure>
-<img src="/imagens/um-lugar-quase-silencioso/1.jpeg" alt="A VERDADEIRA HISTÓRIA SOBRE O CEBOLINHA - JC, Jornal da Criança e Jovens">
+<img src="/imagens/um-lugar-quase-silencioso/1.jpeg">
 <figcaption>Jamais imaginei que minha primeira fanfic seria do Cebolinha, honestamente.</figcaption>
 </figure>
 
@@ -61,7 +61,7 @@ E aqui entra a parte ✨manifesto✨ das ideias.
 (Manifesto mais no sentido de Partido Comunista do que *jogar pro universo*, tá?)
 
 <figure>
-<img src="/imagens/um-lugar-quase-silencioso/2.jpeg" alt="Dejaron un muñeco Labubu en la tumba de Karl Marx y se volvió viral en  redes | Rosario3">
+<img src="/imagens/um-lugar-quase-silencioso/2.jpeg" width="400">
 <figcaption>Gosto do non-sense tipo: deixar um Labubu no túmulo do Karl Marx</figcaption>
 </figure>
 
@@ -92,7 +92,7 @@ Com Enter e emoji onde eu quiser 😘
 É pra eu ficar feliz no final das contas. Botar as coisas pra fora. Do jeito que eu gosto e que eu fique orgulhosa de mim mesma. Porquê eu sinto que tá faltando mais disso na internet, um lugar que começou tão… *sabe*?
 
 <figure>
-<img src="/imagens/um-lugar-quase-silencioso/3.png" alt="O André tem que fazer um vídeo sobre a estética &quot;Old Internet ...">
+<img src="/imagens/um-lugar-quase-silencioso/3.png" width="400">
 <figcaption>E se reclamar, eu vou ilustrar todos os textos daqui pra frente com o que eu criar no <a href="http://dolls.com.br">dolls.com.br</a>.</figcaption>
 </figure>
 
@@ -117,7 +117,7 @@ Enfim… esse foi meu desabafo sobre estar cansada da massificação da coisa. E
 **Sem a pretensão da aprovação. Sem a expectativa de audiência.**
 
 <figure>
-<img src="/imagens/um-lugar-quase-silencioso/4.jpeg" alt="Let Me Know&quot; ahh Dog">
+<img src="/imagens/um-lugar-quase-silencioso/4.jpeg" width="400">
 <figcaption>Só uns textão e muita paz.</figcaption>
 </figure>
 
@@ -144,7 +144,7 @@ E se, mesmo assim, sentir que esse é mais um refúgio da internet malvada dos g
 Por mim, e por mais ninguém.
 
 <figure>
-<img src="/imagens/um-lugar-quase-silencioso/5.jpeg" alt="">
+<img src="/imagens/um-lugar-quase-silencioso/5.jpeg" width="400">
 <figcaption>Perguntei pro Tarot sobre a crise dos millenials e bom… interpretem aí vocês.</figcaption>
 </figure>
 
