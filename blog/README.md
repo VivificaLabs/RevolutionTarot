@@ -13,6 +13,8 @@ Isso cria `posts/AAAA-MM-DD-titulo-do-post.md`. Você também pode criar o arqui
 ```md
 ---
 titulo: "Meu dia hoje"
+resumo: "Uma ou duas frases que aparecem na página inicial."
+capa: "/imagens/meu-dia-hoje/capa.jpg"
 humor: "com sono"
 ouvindo: "Pitty - Equalize"
 tags: ["vida", "música"]
@@ -24,6 +26,13 @@ Texto do post.
 Use aspas nos campos, para que dois-pontos e outros símbolos não deem erro.
 
 Imagens vão na pasta `imagens` e entram no post assim: `![descrição](/imagens/foto.jpg)`
+
+### Página inicial
+
+A página inicial não mostra o post inteiro. Ela mostra uma chamada com título, foto de capa e resumo, e o link leva pro post completo. São 10 posts por página, e depois disso aparecem os números das páginas.
+
+- `resumo`: o texto da chamada. Se ficar vazio, entra o começo do post (umas 220 letras).
+- `capa`: a foto da chamada. Se ficar vazia, entra a primeira imagem do post. Se o post não tiver imagem, a chamada fica sem foto.
 
 Para publicar:
 
@@ -43,6 +52,20 @@ npm run dev
 ```
 
 Abra http://localhost:8080.
+
+## Testes
+
+```sh
+npm test
+```
+
+Os testes ficam na pasta `testes/` e rodam sozinhos no GitHub a cada PR. São três arquivos:
+
+- `filtros.test.js`: as regras do resumo e da capa da página inicial (`filtros.js`).
+- `paginas.test.js`: monta o blog com posts de mentira e confere a página inicial, a paginação, os posts, o arquivo, os assuntos e o feed.
+- `site-real.test.js`: monta o blog com os posts de verdade e avisa se algum link ou imagem está quebrado, ou se algum post ficou sem página ou sem título. Vale rodar antes de publicar um post.
+
+Ao mudar o jeito como o blog funciona, rode `npm test`. Se algo mudou de propósito, atualize o teste junto.
 
 ## Caixa "agorinha"
 

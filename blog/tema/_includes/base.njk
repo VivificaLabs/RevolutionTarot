@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if titulo %}{{ titulo }} ~ {% endif %}{{ site.nome }}</title>
-<meta name="description" content="{{ site.descricao }}">
+<meta name="description" content="{{ resumo or site.descricao }}">
 <link rel="icon" href="/estatico/lua.svg" type="image/svg+xml">
 <link rel="alternate" type="application/atom+xml" title="{{ site.nome }}" href="/feed.xml">
 <link rel="stylesheet" href="/estatico/estilo.css">

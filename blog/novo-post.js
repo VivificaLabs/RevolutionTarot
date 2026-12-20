@@ -24,7 +24,7 @@ const arquivo = `posts/${data}${slug && `-${slug}`}.md`;
 try {
   writeFileSync(
     arquivo,
-    `---\ntitulo: ${JSON.stringify(titulo)}\nhumor: ""\nouvindo: ""\ntags: []\n---\n\nEscreva aqui.\n`,
+    `---\ntitulo: ${JSON.stringify(titulo)}\nresumo: ""\ncapa: ""\nhumor: ""\nouvindo: ""\ntags: []\n---\n\nEscreva aqui.\n`,
     { flag: "wx" }, // nunca sobrescreve um post
   );
   console.log(`Criado: ${arquivo}`);
