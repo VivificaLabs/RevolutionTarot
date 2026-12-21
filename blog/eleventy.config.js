@@ -1,11 +1,10 @@
 import { readFileSync } from "node:fs";
+import { capaDe, resumoDe, tagsDe } from "./filtros.js";
 
 const dataPtBr = (opcoes) => new Intl.DateTimeFormat("pt-BR", { timeZone: "UTC", ...opcoes });
 const porExtenso = dataPtBr({ weekday: "long", day: "numeric", month: "long", year: "numeric" });
 const mesExtenso = dataPtBr({ month: "long", year: "numeric" });
 const curta = dataPtBr({ day: "2-digit", month: "2-digit" });
-
-const tagsDe = (post) => [post.data.tags ?? []].flat().map(String);
 
 export default function (config) {
   config.addWatchTarget("./site.json");
@@ -19,6 +18,7 @@ export default function (config) {
   }));
 
   config.ignores.add("README.md");
+  config.ignores.add("testes/**");
   config.ignores.add("agorinha.json");
   config.addPassthroughCopy("imagens");
   config.addPassthroughCopy({
@@ -32,6 +32,8 @@ export default function (config) {
   config.addFilter("porExtenso", (data) => porExtenso.format(data));
   config.addFilter("curta", (data) => curta.format(new Date(data)));
   config.addFilter("tagsDe", tagsDe);
+  config.addFilter("resumoDe", resumoDe);
+  config.addFilter("capaDe", capaDe);
   config.addFilter("iso", (data) => data.toISOString());
   // Leitores de RSS precisam do endereço completo em links e imagens.
   config.addFilter("absoluto", (html, url) => html.replace(/(\s(?:href|src)=")\/(?!\/)/g, `$1${url}/`));

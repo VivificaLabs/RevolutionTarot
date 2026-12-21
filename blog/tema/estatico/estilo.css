@@ -74,7 +74,19 @@ ul.dentro { padding-left: 26px; list-style-image: url(estrela-mini.svg); }
 .lista-posts { margin: 0; padding: 0; list-style: none; }
 .lista-posts li { padding: 4px 0; border-bottom: 1px dashed var(--lavanda-claro); }
 .lista-posts span { margin-right: 8px; }
-.paginas { display: flex; justify-content: space-between; }
+.chamada { padding-bottom: 18px; border-bottom: 1px dashed var(--lavanda); }
+.chamada-corpo { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 10px; }
+.chamada .capa { flex: 0 0 150px; line-height: 0; }
+.chamada .capa:hover { background: none; }
+.chamada .capa img { width: 150px; height: 150px; padding: 4px; object-fit: cover; background: var(--branco); border: 1px solid var(--lavanda); }
+.chamada .capa:hover img { border-color: var(--menta-forte); box-shadow: 3px 3px 0 var(--menta); }
+.chamada .resumo { margin: 0 0 8px; overflow-wrap: anywhere; }
+.ler-mais { font: 12px/1.5 var(--pixel); }
+
+.paginas { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font: 12px/1.5 var(--pixel); }
+.paginas .numeros { display: flex; flex-wrap: wrap; gap: 4px; }
+.paginas .numeros a, .paginas .numeros b { min-width: 24px; padding: 1px 6px; text-align: center; text-decoration: none; border: 1px solid var(--lavanda); }
+.paginas .numeros b { background: var(--lavanda); color: var(--branco); }
 
 
 footer { padding: 10px; text-align: center; font-size: 11px; background: var(--lavanda-claro); border-top: 1px solid var(--lavanda); }
@@ -89,4 +101,7 @@ footer { padding: 10px; text-align: center; font-size: 11px; background: var(--l
   #colunas { flex-direction: column; padding: 14px 12px; }
   aside { flex-basis: auto; }
   .dentro, .rodape, .post .data, footer { font-size: 13px; }
+  .chamada-corpo { flex-direction: column; }
+  .chamada .capa, .chamada .capa img { width: 100%; flex-basis: auto; }
+  .chamada .capa img { height: auto; aspect-ratio: 16 / 9; }
 }

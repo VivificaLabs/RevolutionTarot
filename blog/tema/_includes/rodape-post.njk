@@ -1,0 +1,7 @@
+{# Recebe "post" (item da coleção). #}
+<div class="rodape">
+  {% if post.data.humor %}<span><b>humor:</b> {{ post.data.humor }}</span>{% endif %}
+  {% if post.data.ouvindo %}<span><b>ouvindo:</b> {{ post.data.ouvindo }}</span>{% endif %}
+  {% set tags = post | tagsDe %}
+  {% if tags.length %}<span><b>assuntos:</b> {% for t in tags %}<a href="/assunto/{{ t | slugify }}/">{{ t }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</span>{% endif %}
+</div>
