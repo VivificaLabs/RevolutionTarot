@@ -68,6 +68,16 @@ ul.dentro { padding-left: 26px; list-style-image: url(estrela-mini.svg); }
 .texto mark { padding: 0 2px; }
 .texto code { padding: 0 3px; background: var(--lavandinha); }
 .texto pre { overflow-x: auto; padding: 8px; background: var(--lavandinha); border: 1px solid var(--lavanda-claro); }
+/* Tabela de livro: capa + review, estilo ficha de fotolog */
+.texto table.livro { width: 100%; margin: 4px 0 24px; border: 3px outset var(--lavanda); border-spacing: 4px; background: var(--lavanda-claro) url(fundo.svg) 0 0 / 64px; box-shadow: 4px 4px 0 rgba(91,63,168,0.18); }
+.texto table.livro td { padding: 8px; vertical-align: top; border: 2px inset var(--lavanda); }
+.texto table.livro td:first-child { width: 300px; padding: 6px; text-align: center; line-height: 0; background: var(--branco); }
+.texto table.livro td:first-child img { display: block; width: 100%; margin: 0 auto; padding: 0; border: 1px solid var(--lavanda-forte); }
+.texto table.livro td:last-child { background: var(--branco); }
+.texto table.livro td:last-child::before { content: "★ minha review ★"; display: block; margin: -8px -8px 8px; padding: 2px 8px; font: 12px/1.5 var(--pixel); color: var(--texto); background: var(--menta); border-bottom: 1px dashed var(--menta-forte); }
+.texto table.livro td:last-child p { margin: 0 0 8px; }
+.texto table.livro td:last-child p:last-child { margin-bottom: 0; }
+
 .rodape { display: flex; flex-wrap: wrap; gap: 2px 16px; padding: 6px 10px; font-size: 11px; background: var(--lavandinha); border: 1px solid var(--lavanda-claro); }
 .rodape:not(:has(*)) { display: none; }
 
@@ -104,4 +114,7 @@ footer { padding: 10px; text-align: center; font-size: 11px; background: var(--l
   .chamada-corpo { flex-direction: column; }
   .chamada .capa, .chamada .capa img { width: 100%; flex-basis: auto; }
   .chamada .capa img { height: auto; aspect-ratio: 16 / 9; }
+  .texto table.livro, .texto table.livro tbody, .texto table.livro tr, .texto table.livro td { display: block; }
+  .texto table.livro td:first-child { width: auto; margin-bottom: 4px; }
+  .texto table.livro td:first-child img { max-width: 300px; }
 }
