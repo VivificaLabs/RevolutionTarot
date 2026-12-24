@@ -99,6 +99,10 @@ ul.dentro { padding-left: 26px; list-style-image: url(estrela-mini.svg); }
 .paginas .numeros b { background: var(--lavanda); color: var(--branco); }
 
 
+/* livro de visitas (Atabook) */
+.livro-de-visitas { display: block; width: 100%; height: 700px; margin: 12px 0; background: var(--branco); border: 2px solid var(--lavanda); box-shadow: 4px 4px 0 rgba(91,63,168,0.18); box-sizing: border-box; }
+.livro-de-visitas-link { font-size: 11px; }
+
 footer { padding: 10px; text-align: center; font-size: 11px; background: var(--lavanda-claro); border-top: 1px solid var(--lavanda); }
 
 .brilho { position: fixed; z-index: 9; width: 10px; height: 10px; background: url(brilho.svg) center / contain; pointer-events: none; animation: cair .8s steps(8) forwards; }
