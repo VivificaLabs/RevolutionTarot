@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import { capaDe, resumoDe, semHtml, tagsDe } from "../filtros.js";
+import { capaDe, idDoPin, incorporarPinterest, TAMANHO_PADRAO, tamanhoDoPin, resumoDe, semHtml, tagsDe } from "../filtros.js";
 
 const postCom = (data = {}, content = "") => ({ data, content });
 
@@ -92,5 +92,63 @@ describe("tagsDe", () => {
     assert.deepEqual(tagsDe(postCom({ tags: ["a", "b"] })), ["a", "b"]);
     assert.deepEqual(tagsDe(postCom({ tags: "sozinha" })), ["sozinha"]);
     assert.deepEqual(tagsDe(postCom({})), []);
+  });
+});
+
+describe("Pinterest", () => {
+  const ID = "633248397598161927";
+  const player = `src="https://assets.pinterest.com/ext/embed.html?id=${ID}"`;
+  const OEMBED = `https://www.pinterest.com/oembed.json?url=https://www.pinterest.com/pin/${ID}/`;
+  // fetch de mentira: o link curto "redireciona" para o pin completo, como o pin.it faz,
+  // e o oEmbed responde o tamanho do player.
+  const buscar = async (url) => {
+    if (url === "https://pin.it/1JShgMVFc") return { url: `https://www.pinterest.com/pin/${ID}/sent/?invite_code=abc` };
+    if (url === OEMBED) return { json: async () => ({ width: 450, height: 652 }) };
+    throw new Error("sem internet");
+  };
+  const semAviso = (t) => t.mock.method(console, "warn", () => {});
+
+  test("acha o número do pin em links completos", () => {
+    assert.equal(idDoPin(`https://www.pinterest.com/pin/${ID}/`), ID);
+    assert.equal(idDoPin(`https://br.pinterest.com/pin/${ID}/sent/?x=1`), ID);
+    assert.equal(idDoPin(`https://pinterest.com/pin/nome-do-pin--${ID}/`), ID);
+    assert.equal(idDoPin("https://www.pinterest.com/fulana/"), null);
+  });
+
+  test("link curto sozinho na linha vira o player", async () => {
+    const saida = await incorporarPinterest("antes\n\nhttps://pin.it/1JShgMVFc\n\ndepois", buscar);
+    assert.ok(saida.includes(player));
+    assert.ok(!saida.includes("pin.it"));
+    assert.ok(saida.startsWith("antes") && saida.endsWith("depois"));
+  });
+
+  test("link completo vira o player sem precisar abrir o link", async () => {
+    const buscou = [];
+    const saida = await incorporarPinterest(`https://www.pinterest.com/pin/${ID}/`, async (url) => (buscou.push(url), buscar(url)));
+    assert.ok(saida.includes(player));
+    assert.deepEqual(buscou, [OEMBED], "só pergunta o tamanho");
+  });
+
+  test("o player usa o tamanho que o Pinterest informa", async () => {
+    const saida = await incorporarPinterest("https://pin.it/1JShgMVFc", buscar);
+    assert.ok(saida.includes('width="450" height="652"'));
+  });
+
+  test("se o Pinterest não informar o tamanho, usa o padrão", async (t) => {
+    semAviso(t);
+    assert.deepEqual(await tamanhoDoPin("1", buscar), TAMANHO_PADRAO);
+    assert.deepEqual(await tamanhoDoPin(ID, async () => ({ json: async () => ({ erro: "x" }) })), TAMANHO_PADRAO);
+  });
+
+  test("link no meio de uma frase ou dentro de bloco de código não muda", async () => {
+    const frase = "olha esse vídeo https://pin.it/1JShgMVFc que lindo";
+    assert.equal(await incorporarPinterest(frase, buscar), frase);
+    const codigo = "```\nhttps://pin.it/1JShgMVFc\n```";
+    assert.equal(await incorporarPinterest(codigo, buscar), codigo);
+  });
+
+  test("se o link curto não abrir, fica como link normal", async (t) => {
+    semAviso(t);
+    assert.equal(await incorporarPinterest("https://pin.it/naoexiste", buscar), "https://pin.it/naoexiste");
   });
 });

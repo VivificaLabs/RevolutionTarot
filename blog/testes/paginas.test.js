@@ -118,6 +118,18 @@ describe("página inicial e posts", () => {
   });
 });
 
+describe("vídeo do Pinterest", () => {
+  test("link do Pinterest sozinho numa linha vira o player, e o texto em volta continua Markdown", async () => {
+    const site = await construir({
+      posts: { "2026-04-01-pin.md": post({ titulo: "Com pin" }, "antes\nhttps://www.pinterest.com/pin/633248397598161927/\n**depois**") },
+    });
+    const pagina = site.ler("/2026/04/pin/");
+    assert.ok(pagina.includes('<figure class="pinterest"><iframe src="https://assets.pinterest.com/ext/embed.html?id=633248397598161927"'));
+    assert.ok(pagina.includes("<strong>depois</strong>"));
+    assert.ok(!principal(site.ler("/")).includes("<iframe"), "a chamada da página inicial não mostra o player");
+  });
+});
+
 describe("paginação", () => {
   let site;
   before(async () => {

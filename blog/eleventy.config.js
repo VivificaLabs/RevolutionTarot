@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { capaDe, resumoDe, tagsDe } from "./filtros.js";
+import { capaDe, incorporarPinterest, resumoDe, tagsDe } from "./filtros.js";
 
 const dataPtBr = (opcoes) => new Intl.DateTimeFormat("pt-BR", { timeZone: "UTC", ...opcoes });
 const porExtenso = dataPtBr({ weekday: "long", day: "numeric", month: "long", year: "numeric" });
@@ -28,6 +28,9 @@ export default function (config) {
 
   // Uma quebra de linha no .md vira uma quebra de linha no post.
   config.amendLibrary("md", (md) => md.set({ breaks: true, linkify: true }));
+
+  // Link do Pinterest sozinho numa linha vira o vídeo/pin incorporado (ver filtros.js).
+  config.addPreprocessor("pinterest", "md", (data, content) => incorporarPinterest(content));
 
   config.addFilter("porExtenso", (data) => porExtenso.format(data));
   config.addFilter("curta", (data) => curta.format(new Date(data)));
