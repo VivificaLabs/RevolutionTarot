@@ -40,6 +40,8 @@ describe("blog de verdade", () => {
     for (const arquivo of site.paginasHtml()) {
       const html = site.ler(`/${arquivo}`);
       for (const endereco of todos(html, /\s(?:href|src)="(\/[^/"][^"]*|\/)"/g)) {
+        // /_vercel/ é servido pelo próprio Vercel em produção (ex.: Analytics), não existe no _site
+        if (endereco.startsWith("/_vercel/")) continue;
         if (!site.existe(endereco)) quebrados.push(`${arquivo} → ${endereco}`);
       }
     }

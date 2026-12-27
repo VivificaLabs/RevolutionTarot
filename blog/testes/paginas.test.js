@@ -107,6 +107,12 @@ describe("página inicial e posts", () => {
     assert.ok(!site.existe("/pagina/2/"));
   });
 
+  test("existe o livro de visitas, com o Atabook e link no menu", () => {
+    const pagina = site.ler("/livro-de-visitas/");
+    assert.ok(pagina.includes('<iframe class="livro-de-visitas" src="https://revolutiontarot.atabook.org/"'));
+    assert.ok(site.ler("/").includes('<a href="/livro-de-visitas/">livro de visitas</a>'));
+  });
+
   test("existe a página de erro 404", () => {
     assert.ok(site.ler("/404.html").includes("ops, não achei essa página"));
   });
