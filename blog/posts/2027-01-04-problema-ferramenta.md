@@ -1,5 +1,5 @@
 ---
-titulo: "Às vezes, é só um problma de ferramenta"
+titulo: "Às vezes, é só um problema de ferramenta"
 resumo: "Pra que ter um blog se não pra falar sobre coisa de adolescente? Sentimentos de descoberta? Pois bem, vou falar sobre as minhas aulinhas de patins e fazer uma reflexão (meio rasa) sobre evolução."
 capa: "imagens/problema-ferramenta/capa.jpeg"
 tags: ["daily", "reflexões"]
