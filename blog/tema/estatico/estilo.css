@@ -64,6 +64,7 @@ ul.dentro { padding-left: 26px; list-style-image: url(estrela-mini.svg); }
 .texto img { padding: 4px; border: 1px solid var(--lavanda); }
 .texto figure { margin: 16px 0; text-align: center; }
 .texto figure img { display: block; margin: 0 auto; }
+.texto figure.pinterest iframe { display: block; max-width: 100%; margin: 0 auto; border: 0; }
 .texto figcaption { margin-top: 4px; font-size: 11px; font-style: italic; color: var(--lavanda-forte); }
 .texto mark { padding: 0 2px; }
 .texto code { padding: 0 3px; background: var(--lavandinha); }

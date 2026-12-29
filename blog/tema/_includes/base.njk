@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if titulo %}{{ titulo }} ~ {% endif %}{{ site.nome }}</title>
 <meta name="description" content="{{ resumo or site.descricao }}">
+{% if page.url == "/" %}<meta name="kicya-site-verification" content="e7d8e00eb49795572feea7f5e2afe64c32e342045eab3fdea9b3830a751a1c32">{% endif %}
 <link rel="icon" href="/estatico/lua.svg" type="image/svg+xml">
 <link rel="alternate" type="application/atom+xml" title="{{ site.nome }}" href="/feed.xml">
 <link rel="stylesheet" href="/estatico/estilo.css">
