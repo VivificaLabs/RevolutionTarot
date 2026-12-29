@@ -113,6 +113,12 @@ describe("página inicial e posts", () => {
     assert.ok(site.ler("/").includes('<a href="/livro-de-visitas/">livro de visitas</a>'));
   });
 
+  test("só a home tem a meta tag de verificação do WidgetStar", () => {
+    const tag = '<meta name="kicya-site-verification" content="e7d8e00eb49795572feea7f5e2afe64c32e342045eab3fdea9b3830a751a1c32">';
+    assert.ok(site.ler("/").includes(tag));
+    assert.ok(!site.ler("/arquivo/").includes(tag));
+  });
+
   test("existe a página de erro 404", () => {
     assert.ok(site.ler("/404.html").includes("ops, não achei essa página"));
   });
