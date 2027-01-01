@@ -14,17 +14,17 @@
 <script src="/_vercel/insights/script.js" defer></script>
 </head>
 <body>
+<header id="topo">
+  <a class="nome" href="/">{{ site.nome }}</a>
+  <p>{{ site.descricao }}</p>
+</header>
+
 <div id="pagina">
-  <header id="topo">
-    <a class="nome" href="/">{{ site.nome }}</a>
-    <p>{{ site.descricao }}</p>
-  </header>
 
   <nav id="menu" aria-label="Menu">
-    <a href="/">início</a>
-    <a href="/arquivo/">arquivo</a>
-    <a href="/livro-de-visitas/">livro de visitas</a>
-    <a href="/feed.xml">rss</a>
+    <a href="/"><img src="/estatico/icones/inicio.svg" alt="" width="48" height="48">início</a>
+    <a href="/arquivo/"><img src="/estatico/icones/arquivo.svg" alt="" width="48" height="48">arquivo</a>
+    <a href="/livro-de-visitas/"><img src="/estatico/icones/livro-de-visitas.svg" alt="" width="48" height="48">livro de visitas</a>
   </nav>
 
   <div id="colunas">
@@ -75,7 +75,9 @@
   </div>
 
   <footer>
-    feito com carinho e html
+    <span>feito com carinho e html</span>
+    <span class="bolota" aria-hidden="true"></span>
+    <span>melhor visualizado na tela do laptop, igual nos anos 2000</span>
   </footer>
 </div>
 </body>

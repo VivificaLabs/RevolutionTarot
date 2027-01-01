@@ -10,30 +10,37 @@
   --texto: #2d2142;
   --branco: #fff;
   --pixel: "Silkscreen", "Courier New", monospace;
+  /* Fonte do texto dos posts e das chamadas: rainyhearts, da camellina (gratuita). É pixelada, então fica nítida em 16px. */
+  --post: "rainyhearts", Verdana, Tahoma, sans-serif;
 }
 
 @font-face { font-family: Silkscreen; src: url(fontes/silkscreen-latin-400-normal.woff2); font-weight: 400; font-display: swap; }
 @font-face { font-family: Silkscreen; src: url(fontes/silkscreen-latin-700-normal.woff2); font-weight: 700; font-display: swap; }
+@font-face { font-family: rainyhearts; src: url(rainyhearts.woff) format("woff"); font-display: swap; }
 
 * { box-sizing: border-box; }
 html { background: var(--lavanda-claro) url(fundo.svg) 0 0 / 64px; scrollbar-color: var(--lavanda) var(--lavandinha); }
-body { margin: 0; padding: 20px 10px; color: var(--texto); font: 12px/1.6 Verdana, Tahoma, Geneva, sans-serif; }
+body { margin: 0; padding: 0 10px 20px; color: var(--texto); font: 12px/1.6 Verdana, Tahoma, Geneva, sans-serif; }
 a { color: var(--lavanda-forte); }
 a:hover { background: var(--menta); color: var(--texto); text-decoration: none; }
 :focus-visible { outline: 2px dashed var(--lavanda-forte); outline-offset: 2px; }
 ::selection { background: var(--menta); color: var(--texto); }
 img { max-width: 100%; height: auto; }
 
-#pagina { max-width: 900px; margin: 0 auto; background: var(--branco); border: 2px solid var(--lavanda); outline: 4px solid var(--branco); box-shadow: 8px 8px 0 rgba(91,63,168,0.18); }
+#pagina { max-width: 900px; margin: 20px auto 0; background: var(--branco); border: 2px solid var(--lavanda); outline: 4px solid var(--branco); box-shadow: 8px 8px 0 rgba(91,63,168,0.18); }
 
-#topo { padding: 34px 20px 46px; text-align: center; background: url(renda.svg) bottom / 32px 16px repeat-x, repeating-linear-gradient(90deg, #8a6ae4 0 16px, var(--lavanda) 16px 32px); }
+/* O topo ocupa a largura toda da tela: a margem negativa anula o padding do body. */
+#topo { margin: 0 -10px; padding: 40px 20px 52px; border-bottom: 2px solid var(--lavanda-forte); text-align: center; background: url(renda.svg) bottom / 32px 16px repeat-x, repeating-linear-gradient(90deg, #8a6ae4 0 16px, var(--lavanda) 16px 32px); }
 #topo .nome { font: 700 44px/1.1 var(--pixel); color: var(--branco); text-decoration: none; text-shadow: 3px 3px 0 var(--lavanda-forte); overflow-wrap: anywhere; }
 #topo .nome:hover { background: none; color: var(--menta); }
 #topo p { display: table; margin: 12px auto 0; padding: 1px 10px; background: var(--menta); }
 
-#menu { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 10px; border-bottom: 1px dashed var(--lavanda); }
-#menu a { padding: 3px 12px; font: 13px/1.5 var(--pixel); text-decoration: none; background: var(--lavandinha); border: 1px solid var(--lavanda); }
-#menu a:hover { background: var(--menta); }
+/* Menu: ícone pixel art com o nome embaixo. */
+#menu { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; padding: 12px 10px 8px; border-bottom: 1px dashed var(--lavanda); }
+#menu a { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 84px; padding: 4px; font: 11px/1.3 var(--pixel); text-align: center; text-decoration: none; color: var(--lavanda-forte); }
+#menu a:hover { background: none; color: var(--texto); text-decoration: underline wavy var(--menta-forte); }
+#menu img { width: 48px; height: 48px; image-rendering: pixelated; transition: transform .15s steps(2); }
+#menu a:hover img, #menu a:focus-visible img { transform: translateY(-3px); }
 
 #colunas { display: flex; flex-direction: row-reverse; gap: 20px; padding: 18px; }
 main { flex: 1; min-width: 0; }
@@ -56,6 +63,7 @@ ul.dentro { padding-left: 26px; list-style-image: url(estrela-mini.svg); }
 .post .data { margin: 0 0 8px; padding-bottom: 2px; font-size: 11px; border-bottom: 1px dashed var(--lavanda); }
 .post h1, .post h2 { padding-left: 28px; background: url(lua.svg) 0 3px / 20px no-repeat; }
 .post h2 a { text-decoration: none; }
+.texto, .chamada .resumo { font: 16px/1.5 var(--post); }
 .texto { overflow-wrap: anywhere; }
 .texto h2, .texto h3 { padding: 0; background: none; font-size: 15px; }
 .texto ul { list-style-image: url(estrela-mini.svg); }
@@ -65,7 +73,7 @@ ul.dentro { padding-left: 26px; list-style-image: url(estrela-mini.svg); }
 .texto figure { margin: 16px 0; text-align: center; }
 .texto figure img { display: block; margin: 0 auto; }
 .texto figure.pinterest iframe { display: block; max-width: 100%; margin: 0 auto; border: 0; }
-.texto figcaption { margin-top: 4px; font-size: 11px; font-style: italic; color: var(--lavanda-forte); }
+.texto figcaption { margin-top: 4px; font-style: italic; color: var(--lavanda-forte); }
 .texto mark { padding: 0 2px; }
 .texto code { padding: 0 3px; background: var(--lavandinha); }
 .texto pre { overflow-x: auto; padding: 8px; background: var(--lavandinha); border: 1px solid var(--lavanda-claro); }
@@ -101,21 +109,26 @@ ul.dentro { padding-left: 26px; list-style-image: url(estrela-mini.svg); }
 
 
 /* livro de visitas (Atabook) */
-.livro-de-visitas { display: block; width: 100%; height: 700px; margin: 12px 0; background: var(--branco); border: 2px solid var(--lavanda); box-shadow: 4px 4px 0 rgba(91,63,168,0.18); box-sizing: border-box; }
 .livro-de-visitas-link { font-size: 11px; }
+.livro-de-visitas { display: block; width: 100%; height: 700px; margin: 12px 0; background: var(--branco); border: 2px solid var(--lavanda); box-shadow: 4px 4px 0 rgba(91,63,168,0.18); box-sizing: border-box; }
 
-footer { padding: 10px; text-align: center; font-size: 11px; background: var(--lavanda-claro); border-top: 1px solid var(--lavanda); }
+footer { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 10px; padding: 10px; text-align: center; font-size: 11px; background: var(--lavanda-claro); border-top: 1px solid var(--lavanda); }
+footer .bolota { width: 8px; height: 8px; border-radius: 50%; background: var(--lavanda); box-shadow: inset -2px -2px 0 var(--lavanda-forte); }
 
 .brilho { position: fixed; z-index: 9; width: 10px; height: 10px; background: url(brilho.svg) center / contain; pointer-events: none; animation: cair .8s steps(8) forwards; }
 @keyframes cair { to { transform: translateY(28px); opacity: 0; } }
 
 @media (max-width: 640px) {
-  body { padding: 8px 6px; font-size: 14px; }
-  #pagina { box-shadow: none; }
+  body { padding: 0 6px 8px; font-size: 14px; }
+  #topo { margin: 0 -6px; padding: 28px 12px 40px; }
+  #pagina { margin-top: 10px; box-shadow: none; }
+  #menu { gap: 4px 6px; }
+  #menu a { width: 76px; }
+  footer { flex-direction: column; }
+  .dentro, .rodape, .post .data, footer { font-size: 13px; }
   #topo .nome { font-size: 30px; }
   #colunas { flex-direction: column; padding: 14px 12px; }
   aside { flex-basis: auto; }
-  .dentro, .rodape, .post .data, footer { font-size: 13px; }
   .chamada-corpo { flex-direction: column; }
   .chamada .capa, .chamada .capa img { width: 100%; flex-basis: auto; }
   .chamada .capa img { height: auto; aspect-ratio: 16 / 9; }

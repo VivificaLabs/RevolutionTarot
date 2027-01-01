@@ -110,13 +110,30 @@ describe("página inicial e posts", () => {
   test("existe o livro de visitas, com o Atabook e link no menu", () => {
     const pagina = site.ler("/livro-de-visitas/");
     assert.ok(pagina.includes('<iframe class="livro-de-visitas" src="https://revolutiontarot.atabook.org/"'));
-    assert.ok(site.ler("/").includes('<a href="/livro-de-visitas/">livro de visitas</a>'));
+    assert.ok(site.ler("/").includes('<a href="/livro-de-visitas/"><img src="/estatico/icones/livro-de-visitas.svg" alt="" width="48" height="48">livro de visitas</a>'));
   });
 
   test("só a home tem a meta tag de verificação do WidgetStar", () => {
     const tag = '<meta name="kicya-site-verification" content="e7d8e00eb49795572feea7f5e2afe64c32e342045eab3fdea9b3830a751a1c32">';
     assert.ok(site.ler("/").includes(tag));
     assert.ok(!site.ler("/arquivo/").includes(tag));
+  });
+
+  test("o menu tem ícone + nome em cada item e não tem mais o rss", () => {
+    const menu = site.ler("/").match(/<nav id="menu"[\s\S]*?<\/nav>/)[0];
+    assert.equal(contar(menu, "<img "), 3);
+    assert.ok(menu.includes('<a href="/arquivo/"><img src="/estatico/icones/arquivo.svg" alt="" width="48" height="48">arquivo</a>'));
+    assert.ok(!menu.includes("feed.xml"));
+  });
+
+  test("o topo fica fora da caixa da página, para ocupar a tela toda", () => {
+    const html = site.ler("/");
+    assert.ok(html.indexOf('<header id="topo">') < html.indexOf('<div id="pagina">'));
+  });
+
+  test("o rodapé tem as duas frases separadas pela bolota", () => {
+    const rodape = site.ler("/").match(/<footer>[\s\S]*?<\/footer>/)[0];
+    assert.match(rodape, /feito com carinho e html<\/span>\s*<span class="bolota" aria-hidden="true"><\/span>\s*<span>melhor visualizado na tela do laptop, igual nos anos 2000/);
   });
 
   test("existe a página de erro 404", () => {
