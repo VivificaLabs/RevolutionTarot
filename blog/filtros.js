@@ -104,3 +104,13 @@ export const estrelas = (nota) => {
   const n = Math.round(Number(nota));
   return nota != null && nota !== "" && n >= 1 && n <= 5 ? "★".repeat(n) + "☆".repeat(5 - n) : "";
 };
+
+// Wishlist: até 5 itens ainda não comprados e até 3 já comprados, nessa ordem (os comprados vão pro fim).
+// Dentro de cada grupo, vale a ordem do JSON: quem estiver mais em cima aparece.
+export const wishlistDe = (itens = [], { pendentes = 5, comprados = 3 } = {}) => {
+  const validos = itens.filter((item) => String(item?.descricao ?? "").trim());
+  return [
+    ...validos.filter((item) => !item.comprado).slice(0, pendentes),
+    ...validos.filter((item) => item.comprado).slice(0, comprados),
+  ];
+};

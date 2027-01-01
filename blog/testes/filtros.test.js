@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import { capaDe, estrelas, idDoPin, opcoesBiblioteca, incorporarPinterest, ordenarEtiquetas, porcentagem, preenchidos, TAMANHO_PADRAO, tamanhoDoPin, resumoDe, semHtml, tagsDe } from "../filtros.js";
+import { capaDe, estrelas, wishlistDe, idDoPin, opcoesBiblioteca, incorporarPinterest, ordenarEtiquetas, porcentagem, preenchidos, TAMANHO_PADRAO, tamanhoDoPin, resumoDe, semHtml, tagsDe } from "../filtros.js";
 
 const postCom = (data = {}, content = "") => ({ data, content });
 
@@ -208,5 +208,20 @@ describe("biblioteca", () => {
     assert.equal(estrelas(null), "");
     assert.equal(estrelas(0), "");
     assert.equal(estrelas(7), "");
+  });
+});
+
+describe("wishlistDe", () => {
+  const i = (descricao, comprado = false) => ({ descricao, comprado });
+
+  test("não comprados primeiro (até 5), comprados no fim (até 3), na ordem do JSON", () => {
+    const lista = [i("c1", true), i("a"), i("b"), i("c2", true), i("c"), i("d"), i("e"), i("f"), i("c3", true), i("c4", true)];
+    assert.deepEqual(wishlistDe(lista).map((x) => x.descricao), ["a", "b", "c", "d", "e", "c1", "c2", "c3"]);
+  });
+
+  test("ignora itens sem descrição e aceita lista vazia", () => {
+    assert.deepEqual(wishlistDe([i(""), i("  "), {}, i("ok")]).map((x) => x.descricao), ["ok"]);
+    assert.deepEqual(wishlistDe([]), []);
+    assert.deepEqual(wishlistDe(), []);
   });
 });

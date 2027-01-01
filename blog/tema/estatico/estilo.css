@@ -10,8 +10,8 @@
   --texto: #2d2142;
   --branco: #fff;
   --pixel: "Silkscreen", "Courier New", monospace;
-  /* Fonte do texto dos posts e das chamadas: rainyhearts, da camellina (gratuita). É pixelada, então fica nítida em 16px. */
-  --post: "rainyhearts", Verdana, Tahoma, sans-serif;
+  /* rainyhearts, da camellina (gratuita): não está em uso, fica aqui para detalhes decorativos. Pixelada, nítida em 16px. */
+  --rainyhearts: "rainyhearts", Verdana, Tahoma, sans-serif;
 }
 
 @font-face { font-family: Silkscreen; src: url(fontes/silkscreen-latin-400-normal.woff2); font-weight: 400; font-display: swap; }
@@ -58,8 +58,16 @@ main .mes { margin-top: 20px; font-size: 15px; }
 .caixa.menta h2 { background: var(--menta); border-color: var(--menta-forte); }
 .dentro { margin: 0; padding: 8px; font-size: 11px; overflow-wrap: anywhere; }
 .dentro p { margin: 0 0 4px; }
-ul.dentro { padding-left: 26px; list-style-image: url(estrela-mini.svg); }
+/* Estrelinha das listas da lateral, centralizada na primeira linha do item
+   (line-height 1.6 = meio da linha em 0.8em; a estrelinha tem 10px). */
+ul.dentro { padding-left: 10px; list-style: none; }
+ul.dentro li { position: relative; padding-left: 16px; }
+ul.dentro li::before { content: ""; position: absolute; left: 0; top: calc(.8em - 5px); width: 10px; height: 10px; background: url(estrela-mini.svg) center / contain no-repeat; }
 .dentro .ver-mais { margin: 8px 0 0; text-align: right; }
+.wishlist li { margin-bottom: 4px; }
+.wishlist .comprado { opacity: .6; }
+.wishlist .comprado s { text-decoration-color: var(--lavanda-forte); }
+.wishlist .comentario { display: block; font-style: italic; color: var(--lavanda-forte); }
 
 /* Barrinha da meta de leitura, com a porcentagem no cantinho. */
 .progresso { display: flex; align-items: center; gap: 6px; margin: 2px 0 8px; }
@@ -72,7 +80,6 @@ ul.dentro { padding-left: 26px; list-style-image: url(estrela-mini.svg); }
 .post .data { margin: 0 0 8px; padding-bottom: 2px; font-size: 11px; border-bottom: 1px dashed var(--lavanda); }
 .post h1, .post h2 { padding-left: 28px; background: url(lua.svg) 0 3px / 20px no-repeat; }
 .post h2 a { text-decoration: none; }
-.texto, .chamada .resumo { font: 16px/1.5 var(--post); }
 .texto { overflow-wrap: anywhere; }
 .texto h2, .texto h3 { padding: 0; background: none; font-size: 15px; }
 .texto ul { list-style-image: url(estrela-mini.svg); }
@@ -185,7 +192,9 @@ ul.dentro { padding-left: 26px; list-style-image: url(estrela-mini.svg); }
 .janela-corpo .texto p { margin: 0; }
 
 footer { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 10px; padding: 10px; text-align: center; font-size: 11px; background: var(--lavanda-claro); border-top: 1px solid var(--lavanda); }
-footer .bolota { width: 8px; height: 8px; border-radius: 50%; background: var(--lavanda); box-shadow: inset -2px -2px 0 var(--lavanda-forte); }
+/* Bolinha separadora (rodapé e wishlist). */
+.bolota { display: inline-block; width: 8px; height: 8px; vertical-align: middle; border-radius: 50%; background: var(--lavanda); box-shadow: inset -2px -2px 0 var(--lavanda-forte); }
+.dentro .bolota { width: 6px; height: 6px; margin: 0 3px; box-shadow: inset -1px -1px 0 var(--lavanda-forte); }
 
 .brilho { position: fixed; z-index: 9; width: 10px; height: 10px; background: url(brilho.svg) center / contain; pointer-events: none; animation: cair .8s steps(8) forwards; }
 @keyframes cair { to { transform: translateY(28px); opacity: 0; } }

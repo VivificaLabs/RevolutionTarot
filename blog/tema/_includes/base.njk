@@ -87,6 +87,24 @@
         </div>
       </section>
       {% endif %}
+
+      {% if wishlist.length %}
+      <section class="caixa wishlist">
+        <h2>wishlist</h2>
+        <ul class="dentro">
+          {% for item in wishlist %}
+          <li{% if item.comprado %} class="comprado"{% endif %}>
+            {% if item.comprado %}<s><span class="so-leitor">comprado: </span>{% endif %}
+            {{ item.descricao }}
+            {% if item.loja %}<span class="bolota" aria-hidden="true"></span>
+            {% if item.link %}<a href="{{ item.link }}" target="_blank" rel="noopener">{{ item.loja }}</a>{% else %}{{ item.loja }}{% endif %}{% endif %}
+            {% if item.comprado %}</s>{% endif %}
+            {% if item.comentario %}<small class="comentario">{{ item.comentario }}</small>{% endif %}
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
     </aside>
   </div>
 

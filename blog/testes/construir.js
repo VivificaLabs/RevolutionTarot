@@ -13,7 +13,7 @@ export const limpar = () => {
 
 // Sem "posts": usa o blog de verdade. Com "posts" ({ "2026-01-01-nome.md": "texto" }): usa só esses posts,
 // com o mesmo tema, para os testes não dependerem do que está publicado.
-export async function construir({ posts } = {}) {
+export async function construir({ posts, dados = {} } = {}) {
   const temp = mkdtempSync(join(tmpdir(), "blog-teste-"));
   pastasCriadas.push(temp);
   const saida = join(temp, "_site");
@@ -22,17 +22,19 @@ export async function construir({ posts } = {}) {
   if (posts) {
     entrada = join(temp, "blog");
     mkdirSync(join(entrada, "posts"), { recursive: true });
-    for (const arquivo of ["eleventy.config.js", "filtros.js", "site.json", "agorinha.json", "leituras.json", "biblioteca", "posts/posts.11tydata.js"]) {
+    for (const arquivo of ["eleventy.config.js", "filtros.js", "dados", "posts/posts.11tydata.js"]) {
       cpSync(join(RAIZ, arquivo), join(entrada, arquivo), { recursive: true });
     }
     cpSync(join(RAIZ, "tema"), join(entrada, "tema"), { recursive: true });
     mkdirSync(join(entrada, "imagens"));
     symlinkSync(join(RAIZ, "node_modules"), join(entrada, "node_modules"), "dir");
     for (const [nome, texto] of Object.entries(posts)) writeFileSync(join(entrada, "posts", nome), texto);
+    // "dados" troca JSONs da pasta dados/ só neste teste: { "wishlist.json": [...] }
+    for (const [nome, valor] of Object.entries(dados)) writeFileSync(join(entrada, "dados", nome), JSON.stringify(valor));
   }
 
   const antes = process.cwd();
-  process.chdir(entrada); // o config lê site.json, agorinha.json e leituras.json a partir da pasta atual
+  process.chdir(entrada); // o config lê os JSONs de dados/ a partir da pasta atual
   try {
     // source "cli" faz a pasta de saída daqui valer mais que a do config, como o --output.
     const eleventy = new Eleventy(".", saida, { quietMode: true, configPath: "eleventy.config.js", source: "cli" });

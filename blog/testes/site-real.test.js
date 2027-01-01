@@ -54,8 +54,8 @@ describe("blog de verdade", () => {
     }
   });
 
-  test("biblioteca/livros.json: todo livro tem título, autor, capa e campos válidos", () => {
-    const livros = JSON.parse(readFileSync(join(RAIZ, "biblioteca", "livros.json"), "utf8"));
+  test("dados/biblioteca/livros.json: todo livro tem título, autor, capa e campos válidos", () => {
+    const livros = JSON.parse(readFileSync(join(RAIZ, "dados", "biblioteca", "livros.json"), "utf8"));
     assert.ok(Array.isArray(livros), "o livros.json precisa ser uma lista: [ {...}, {...} ]");
     livros.forEach((livro, i) => {
       const qual = `livro ${i + 1} (${livro.titulo ?? "sem título"})`;

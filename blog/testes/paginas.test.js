@@ -154,8 +154,8 @@ describe("página inicial e posts", () => {
 
   test("biblioteca: abas, filtros montados a partir do JSON e um item por livro", () => {
     const pagina = principal(site.ler("/biblioteca/"));
-    assert.deepEqual(todos(pagina, /<a role="tab" href="#(\w+)"/g), ["livros", "posts", "podcasts", "filmes"]);
-    assert.equal(contar(pagina, "em construção"), 3, "posts, podcasts e filmes ainda em construção");
+    assert.deepEqual(todos(pagina, /<a role="tab" href="#(\w+)"/g), ["livros", "posts", "podcasts", "filmes", "musica"]);
+    assert.equal(contar(pagina, "em construção"), 4, "posts, podcasts, filmes e música ainda em construção");
     const livros = todos(pagina, /<li class="livro" ([^>]+)>/g);
     assert.ok(livros.length > 0);
     for (const attrs of livros) assert.match(attrs, /data-ano="\d*" data-genero="[^"]*" data-nota="[0-5]" data-favorito="(sim|nao)" data-tags="[^"]*"/);
@@ -183,6 +183,37 @@ describe("vídeo do Pinterest", () => {
     assert.ok(pagina.includes('<figure class="pinterest"><iframe src="https://assets.pinterest.com/ext/embed.html?id=633248397598161927"'));
     assert.ok(pagina.includes("<strong>depois</strong>"));
     assert.ok(!principal(site.ler("/")).includes("<iframe"), "a chamada da página inicial não mostra o player");
+  });
+});
+
+describe("wishlist", () => {
+  const item = (descricao, comprado = false, extra = {}) => ({ descricao, loja: "Loja", link: "https://loja.example/", comprado, ...extra });
+  let site;
+  before(async () => {
+    site = await construir({
+      posts: { "2026-01-01-um.md": post({ titulo: "Um" }) },
+      dados: {
+        "wishlist.json": [
+          item("comprado 1", true, { comentario: "chegou!" }),
+          ...["a", "b", "c", "d", "e", "f"].map((l) => item(`quero ${l}`)),
+          item("comprado 2", true), item("comprado 3", true), item("comprado 4", true),
+          { descricao: "sem loja" },
+        ],
+      },
+    });
+  });
+  const caixa = () => site.ler("/").match(/<section class="caixa wishlist">[\s\S]*?<\/section>/)[0];
+
+  test("até 5 não comprados, depois até 3 comprados, riscados e no fim", () => {
+    const itens = todos(caixa(), /<li[^>]*>([\s\S]*?)<\/li>/g).map((t) => t.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim());
+    assert.deepEqual(itens.map((t) => t.replace(/^comprado: /, "").split(" Loja")[0]), ["quero a", "quero b", "quero c", "quero d", "quero e", "comprado 1", "comprado 2", "comprado 3"]);
+    assert.equal(contar(caixa(), '<li class="comprado">'), 3);
+    assert.equal(contar(caixa(), "<s>"), 3);
+  });
+
+  test("descrição, bolota e a loja com link; comentário embaixo", () => {
+    assert.match(caixa(), /quero a\s*<span class="bolota" aria-hidden="true"><\/span>\s*<a href="https:\/\/loja.example\/" target="_blank" rel="noopener">Loja<\/a>/);
+    assert.ok(caixa().includes('<small class="comentario">chegou!</small>'));
   });
 });
 
@@ -243,8 +274,9 @@ describe("paginação", () => {
 });
 
 describe("blog vazio", () => {
-  test("monta sem erro e avisa que não tem posts", async () => {
-    const site = await construir({ posts: {} });
+  test("monta sem erro e avisa que não tem posts; wishlist vazia não mostra a caixa", async () => {
+    const site = await construir({ posts: {}, dados: { "wishlist.json": [] } });
     assert.ok(site.ler("/").includes("Nenhum post ainda"));
+    assert.ok(!site.ler("/").includes("<h2>wishlist</h2>"));
   });
 });

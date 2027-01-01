@@ -4,17 +4,17 @@ titulo: biblioteca
 permalink: /biblioteca/
 ---
 {#
-  Os dados ficam em biblioteca/livros.json. Sem JavaScript, todas as abas e todos os livros
+  Os dados ficam em dados/biblioteca/livros.json. Sem JavaScript, todas as abas e todos os livros
   aparecem; o biblioteca.js liga as abas, os filtros e a janelinha da review.
 #}
 <h1>biblioteca</h1>
-<p>Tudo o que eu li, ouvi e assisti (e o que achei disso 👀).</p>
 
 <div class="abas" role="tablist" aria-label="Seções da biblioteca" hidden>
   <a role="tab" href="#livros" id="aba-livros" aria-controls="livros">livros</a>
   <a role="tab" href="#posts" id="aba-posts" aria-controls="posts">posts</a>
   <a role="tab" href="#podcasts" id="aba-podcasts" aria-controls="podcasts">podcasts</a>
   <a role="tab" href="#filmes" id="aba-filmes" aria-controls="filmes">filmes</a>
+  <a role="tab" href="#musica" id="aba-musica" aria-controls="musica">música</a>
 </div>
 
 <section class="painel" id="livros" role="tabpanel" aria-labelledby="aba-livros">
@@ -91,6 +91,11 @@ permalink: /biblioteca/
 
 <section class="painel" id="filmes" role="tabpanel" aria-labelledby="aba-filmes">
   <h2 class="painel-titulo">filmes</h2>
+  <p class="em-construcao">🚧 em construção! volte em breve 🚧</p>
+</section>
+
+<section class="painel" id="musica" role="tabpanel" aria-labelledby="aba-musica">
+  <h2 class="painel-titulo">música</h2>
   <p class="em-construcao">🚧 em construção! volte em breve 🚧</p>
 </section>
 

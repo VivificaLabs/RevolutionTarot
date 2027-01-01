@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { capaDe, estrelas, incorporarPinterest, opcoesBiblioteca, ordenarEtiquetas, porcentagem, preenchidos, resumoDe, tagsDe } from "./filtros.js";
+import { capaDe, estrelas, incorporarPinterest, opcoesBiblioteca, ordenarEtiquetas, porcentagem, preenchidos, resumoDe, tagsDe, wishlistDe } from "./filtros.js";
 
 const dataPtBr = (opcoes) => new Intl.DateTimeFormat("pt-BR", { timeZone: "UTC", ...opcoes });
 const porExtenso = dataPtBr({ weekday: "long", day: "numeric", month: "long", year: "numeric" });
@@ -7,30 +7,29 @@ const mesExtenso = dataPtBr({ month: "long", year: "numeric" });
 const curta = dataPtBr({ day: "2-digit", month: "2-digit" });
 
 export default function (config) {
-  config.addWatchTarget("./site.json");
-  config.addWatchTarget("./agorinha.json");
-  config.addWatchTarget("./leituras.json");
-  config.addWatchTarget("./biblioteca/");
+  // Todos os JSONs que alimentam o blog ficam na pasta dados/. É só editar lá.
+  const dados = (arquivo) => JSON.parse(readFileSync(`./dados/${arquivo}`, "utf8"));
+  config.addWatchTarget("./dados/");
   // Caixa "agorinha" da barra lateral. Lido a cada build, então é só editar o arquivo.
-  config.addGlobalData("agorinha", () => JSON.parse(readFileSync("./agorinha.json", "utf8")));
+  config.addGlobalData("agorinha", () => dados("agorinha.json"));
   // Caixa "leituras" da coluna da direita (meta do ano, último lido, lendo). Também é só editar o arquivo.
-  config.addGlobalData("leituras", () => JSON.parse(readFileSync("./leituras.json", "utf8")));
-  // Página /biblioteca/: um JSON por aba, na pasta biblioteca/. Por enquanto só a aba de livros.
+  config.addGlobalData("leituras", () => dados("leituras.json"));
+  // Caixa "wishlist" da coluna da direita: até 5 itens não comprados e 3 comprados (riscados, no fim).
+  config.addGlobalData("wishlist", () => wishlistDe(dados("wishlist.json")));
+  // Página /biblioteca/: um JSON por aba, na pasta dados/biblioteca/. Por enquanto só a aba de livros.
   config.addGlobalData("biblioteca", () => {
-    const livros = JSON.parse(readFileSync("./biblioteca/livros.json", "utf8"));
+    const livros = dados("biblioteca/livros.json");
     return { livros, opcoes: opcoesBiblioteca(livros) };
   });
   config.addGlobalData("site", () => ({
-    ...JSON.parse(readFileSync("./site.json", "utf8")),
+    ...dados("site.json"),
     // A Vercel informa o domínio de produção na hora do build. Os links do feed RSS usam esse endereço.
     url: process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:8080",
   }));
 
   config.ignores.add("README.md");
   config.ignores.add("testes/**");
-  config.ignores.add("agorinha.json");
-  config.ignores.add("leituras.json");
-  config.ignores.add("biblioteca/**");
+  config.ignores.add("dados/**");
   config.addPassthroughCopy("imagens");
   config.addPassthroughCopy({
     "tema/estatico": "estatico",

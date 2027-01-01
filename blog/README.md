@@ -69,9 +69,36 @@ Os testes ficam na pasta `testes/` e rodam sozinhos no GitHub a cada PR. São tr
 
 Ao mudar o jeito como o blog funciona, rode `npm test`. Se algo mudou de propósito, atualize o teste junto.
 
-## Caixa "agorinha"
+## Pasta `dados/`: tudo o que você atualiza na mão
 
-A caixa "agorinha" da barra lateral vem do arquivo `agorinha.json`:
+Todos os JSONs que alimentam o blog ficam em `dados/`:
+
+| Arquivo | O que muda no blog |
+|---|---|
+| `dados/site.json` | nome, descrição, "quem sou eu" e avatar |
+| `dados/agorinha.json` | caixa "agorinha" |
+| `dados/leituras.json` | caixa "leituras" (meta do ano, último lido, lendo) |
+| `dados/wishlist.json` | caixa "wishlist" |
+| `dados/biblioteca/livros.json` | aba "livros" da página /biblioteca/ |
+
+Depois de editar, rode `npm test`: ele avisa se algum JSON ficou com erro.
+
+### Caixa "wishlist"
+
+```json
+[
+  { "descricao": "vinil do Tim Maia", "loja": "Tracks", "link": "https://...", "comprado": false, "comentario": "" }
+]
+```
+
+- Aparecem até 5 itens não comprados e até 3 comprados. Os comprados ficam riscados e no fim da lista.
+- Dentro de cada grupo vale a ordem do arquivo: coloque os mais importantes (ou os comprados mais recentes) em cima.
+- `comentario` aparece pequeno embaixo do item. Vazio (`""`), não aparece.
+- Sem `link`, o nome da loja aparece sem link.
+
+### Caixa "agorinha"
+
+A caixa "agorinha" da barra lateral vem do arquivo `dados/agorinha.json`:
 
 ```json
 {
@@ -90,7 +117,7 @@ A caixa "agorinha" da barra lateral vem do arquivo `agorinha.json`:
 
 ## Personalizar
 
-- Nome, descrição, "quem sou eu" e avatar: `site.json`
+- Nome, descrição, "quem sou eu" e avatar: `dados/site.json`
 - Cores: começo de `tema/estatico/estilo.css`
 - Estrutura das páginas: `tema/`
 
