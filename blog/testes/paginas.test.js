@@ -91,7 +91,7 @@ describe("página inicial e posts", () => {
     assert.ok(arquivo.includes("março de 2026") && arquivo.includes("fevereiro de 2026"));
     assert.equal(contar(principal(site.ler("/arquivo/2026-03/")), "<li>"), 3);
     assert.equal(contar(principal(site.ler("/arquivo/2026-02/")), "<li>"), 2);
-    assert.ok(site.ler("/").includes('<a href="/arquivo/2026-03/">março de 2026</a> (3)'), "contagem na barra lateral");
+    assert.ok(!site.ler("/").includes("<h2>arquivo</h2>"), "a caixa de arquivo saiu da barra lateral (o menu já leva pro arquivo)");
   });
 
   test("o feed RSS tem os posts completos com links absolutos", () => {
@@ -121,7 +121,8 @@ describe("página inicial e posts", () => {
 
   test("o menu tem ícone + nome em cada item e não tem mais o rss", () => {
     const menu = site.ler("/").match(/<nav id="menu"[\s\S]*?<\/nav>/)[0];
-    assert.equal(contar(menu, "<img "), 3);
+    assert.equal(contar(menu, "<img "), 4);
+    assert.ok(menu.includes('<a href="/biblioteca/"><img src="/estatico/icones/biblioteca.svg"'));
     assert.ok(menu.includes('<a href="/arquivo/"><img src="/estatico/icones/arquivo.svg" alt="" width="48" height="48">arquivo</a>'));
     assert.ok(!menu.includes("feed.xml"));
   });
@@ -134,6 +135,38 @@ describe("página inicial e posts", () => {
   test("o rodapé tem as duas frases separadas pela bolota", () => {
     const rodape = site.ler("/").match(/<footer>[\s\S]*?<\/footer>/)[0];
     assert.match(rodape, /feito com carinho e html<\/span>\s*<span class="bolota" aria-hidden="true"><\/span>\s*<span>melhor visualizado na tela do laptop, igual nos anos 2000/);
+  });
+
+  test("caixa de leituras na coluna da direita, com meta, barrinha e link pra biblioteca", () => {
+    const direita = site.ler("/").match(/<aside class="direita">[\s\S]*?<\/aside>/)[0];
+    assert.match(direita, /<b>Meta \d{4}:<\/b> \d+\/\d+ livros/);
+    assert.match(direita, /<div class="barra" role="progressbar"[^>]*><span style="width: \d+%"><\/span><\/div>\s*<span class="porcentagem">\d+%<\/span>/);
+    assert.ok(direita.includes('<a href="/biblioteca/">'));
+    assert.ok(site.existe("/biblioteca/"));
+  });
+
+  test("com mais de um livro na lista, fica 'lendo 1', 'lendo 2'...", () => {
+    const direita = site.ler("/").match(/<aside class="direita">[\s\S]*?<\/aside>/)[0];
+    const lendo = todos(direita, /<b>(lendo[^:]*):<\/b>/g);
+    assert.ok(lendo.length > 0);
+    assert.deepEqual(lendo, lendo.length === 1 ? ["lendo"] : lendo.map((_, i) => `lendo ${i + 1}`));
+  });
+
+  test("biblioteca: abas, filtros montados a partir do JSON e um item por livro", () => {
+    const pagina = principal(site.ler("/biblioteca/"));
+    assert.deepEqual(todos(pagina, /<a role="tab" href="#(\w+)"/g), ["livros", "posts", "podcasts", "filmes"]);
+    assert.equal(contar(pagina, "em construção"), 3, "posts, podcasts e filmes ainda em construção");
+    const livros = todos(pagina, /<li class="livro" ([^>]+)>/g);
+    assert.ok(livros.length > 0);
+    for (const attrs of livros) assert.match(attrs, /data-ano="\d*" data-genero="[^"]*" data-nota="[0-5]" data-favorito="(sim|nao)" data-tags="[^"]*"/);
+    assert.equal(contar(pagina, '<template class="review">'), livros.length - contar(pagina, 'aria-disabled="true"'), "só livro com review abre a janelinha");
+    assert.ok(pagina.includes('<dialog class="janela-review"'));
+    assert.ok(pagina.includes('<script src="/estatico/biblioteca.js" defer></script>'));
+  });
+
+  test("biblioteca: a review sai como HTML, não como texto escapado", () => {
+    const pagina = principal(site.ler("/biblioteca/"));
+    assert.ok(!pagina.includes("&lt;strong&gt;"));
   });
 
   test("existe a página de erro 404", () => {
@@ -159,9 +192,20 @@ describe("paginação", () => {
     const posts = {};
     for (let i = 1; i <= 23; i++) {
       const dia = String(i).padStart(2, "0");
-      posts[`2026-01-${dia}-post-${dia}.md`] = post({ titulo: `Post ${dia}` });
+      // O post i tem os assuntos de 1 até i: o "w" fica em todos os posts, o "a" só no último.
+      // Assim, a ordem por quantidade é o contrário da ordem alfabética.
+      const tags = Array.from({ length: i }, (_, k) => `assunto ${String.fromCharCode(119 - k)}`);
+      posts[`2026-01-${dia}-post-${dia}.md`] = post({ titulo: `Post ${dia}`, tags });
     }
     site = await construir({ posts });
+  });
+
+  test("a barra lateral mostra só os 10 assuntos com mais posts, do maior para o menor", () => {
+    const caixa = site.ler("/").match(/<h2>assuntos<\/h2>[\s\S]*?<\/ul>/)[0];
+    const nomes = todos(caixa, /<a href="\/assunto\/[^"]+">([^<]+)<\/a>/g);
+    assert.deepEqual(nomes, ["w", "v", "u", "t", "s", "r", "q", "p", "o", "n"].map((l) => `assunto ${l}`));
+    assert.ok(caixa.includes("assunto w</a> (23)"));
+    assert.ok(site.existe("/assunto/assunto-a/"), "os assuntos fora da caixa continuam com página");
   });
 
   test("10 posts por página", () => {

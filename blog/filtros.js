@@ -72,3 +72,35 @@ export async function incorporarPinterest(texto, buscar = fetch) {
   }
   return linhas.join("\n");
 }
+
+// Assuntos da barra lateral: os com mais posts primeiro; no empate, em ordem alfabética.
+export const ordenarEtiquetas = (etiquetas) =>
+  [...etiquetas].sort((a, b) => b.posts.length - a.posts.length || a.nome.localeCompare(b.nome, "pt-BR"));
+
+// Lista sem os itens vazios. Aceita também um texto só, no lugar da lista.
+export const preenchidos = (lista) => [lista ?? []].flat().filter((item) => String(item).trim());
+
+// Meta de leitura: quanto por cento já foi lido, arredondado e entre 0 e 100.
+export const porcentagem = (feito, total) => {
+  const valor = Math.round((Number(feito) / Number(total)) * 100);
+  return Number.isFinite(valor) ? Math.min(100, Math.max(0, valor)) : 0;
+};
+
+// Biblioteca: opções dos filtros, tiradas dos próprios livros do JSON.
+// Anos do mais novo para o mais antigo, gêneros em ordem alfabética, tags das mais usadas para as menos.
+export const opcoesBiblioteca = (livros = []) => {
+  const alfabetica = (a, b) => a.localeCompare(b, "pt-BR");
+  const contagem = new Map();
+  for (const tag of livros.flatMap((l) => preenchidos(l.tags))) contagem.set(tag, (contagem.get(tag) ?? 0) + 1);
+  return {
+    anos: [...new Set(livros.map((l) => l.ano).filter(Boolean))].sort((a, b) => b - a),
+    generos: [...new Set(livros.map((l) => l.genero).filter(Boolean))].sort(alfabetica),
+    tags: [...contagem.keys()].sort((a, b) => contagem.get(b) - contagem.get(a) || alfabetica(a, b)),
+  };
+};
+
+// Nota de 1 a 5 em estrelinhas: 4 -> "★★★★☆". Sem nota (ou nota inválida), devolve "".
+export const estrelas = (nota) => {
+  const n = Math.round(Number(nota));
+  return nota != null && nota !== "" && n >= 1 && n <= 5 ? "★".repeat(n) + "☆".repeat(5 - n) : "";
+};

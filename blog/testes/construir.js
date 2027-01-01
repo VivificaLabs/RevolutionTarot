@@ -22,8 +22,8 @@ export async function construir({ posts } = {}) {
   if (posts) {
     entrada = join(temp, "blog");
     mkdirSync(join(entrada, "posts"), { recursive: true });
-    for (const arquivo of ["eleventy.config.js", "filtros.js", "site.json", "agorinha.json", "posts/posts.11tydata.js"]) {
-      cpSync(join(RAIZ, arquivo), join(entrada, arquivo));
+    for (const arquivo of ["eleventy.config.js", "filtros.js", "site.json", "agorinha.json", "leituras.json", "biblioteca", "posts/posts.11tydata.js"]) {
+      cpSync(join(RAIZ, arquivo), join(entrada, arquivo), { recursive: true });
     }
     cpSync(join(RAIZ, "tema"), join(entrada, "tema"), { recursive: true });
     mkdirSync(join(entrada, "imagens"));
@@ -32,7 +32,7 @@ export async function construir({ posts } = {}) {
   }
 
   const antes = process.cwd();
-  process.chdir(entrada); // o config lê site.json e agorinha.json a partir da pasta atual
+  process.chdir(entrada); // o config lê site.json, agorinha.json e leituras.json a partir da pasta atual
   try {
     // source "cli" faz a pasta de saída daqui valer mais que a do config, como o --output.
     const eleventy = new Eleventy(".", saida, { quietMode: true, configPath: "eleventy.config.js", source: "cli" });

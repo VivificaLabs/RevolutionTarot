@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { capaDe, incorporarPinterest, resumoDe, tagsDe } from "./filtros.js";
+import { capaDe, estrelas, incorporarPinterest, opcoesBiblioteca, ordenarEtiquetas, porcentagem, preenchidos, resumoDe, tagsDe } from "./filtros.js";
 
 const dataPtBr = (opcoes) => new Intl.DateTimeFormat("pt-BR", { timeZone: "UTC", ...opcoes });
 const porExtenso = dataPtBr({ weekday: "long", day: "numeric", month: "long", year: "numeric" });
@@ -9,8 +9,17 @@ const curta = dataPtBr({ day: "2-digit", month: "2-digit" });
 export default function (config) {
   config.addWatchTarget("./site.json");
   config.addWatchTarget("./agorinha.json");
+  config.addWatchTarget("./leituras.json");
+  config.addWatchTarget("./biblioteca/");
   // Caixa "agorinha" da barra lateral. Lido a cada build, então é só editar o arquivo.
   config.addGlobalData("agorinha", () => JSON.parse(readFileSync("./agorinha.json", "utf8")));
+  // Caixa "leituras" da coluna da direita (meta do ano, último lido, lendo). Também é só editar o arquivo.
+  config.addGlobalData("leituras", () => JSON.parse(readFileSync("./leituras.json", "utf8")));
+  // Página /biblioteca/: um JSON por aba, na pasta biblioteca/. Por enquanto só a aba de livros.
+  config.addGlobalData("biblioteca", () => {
+    const livros = JSON.parse(readFileSync("./biblioteca/livros.json", "utf8"));
+    return { livros, opcoes: opcoesBiblioteca(livros) };
+  });
   config.addGlobalData("site", () => ({
     ...JSON.parse(readFileSync("./site.json", "utf8")),
     // A Vercel informa o domínio de produção na hora do build. Os links do feed RSS usam esse endereço.
@@ -20,6 +29,8 @@ export default function (config) {
   config.ignores.add("README.md");
   config.ignores.add("testes/**");
   config.ignores.add("agorinha.json");
+  config.ignores.add("leituras.json");
+  config.ignores.add("biblioteca/**");
   config.addPassthroughCopy("imagens");
   config.addPassthroughCopy({
     "tema/estatico": "estatico",
@@ -37,6 +48,9 @@ export default function (config) {
   config.addFilter("tagsDe", tagsDe);
   config.addFilter("resumoDe", resumoDe);
   config.addFilter("capaDe", capaDe);
+  config.addFilter("porcentagem", porcentagem);
+  config.addFilter("preenchidos", preenchidos);
+  config.addFilter("estrelas", estrelas);
   config.addFilter("iso", (data) => data.toISOString());
   // Leitores de RSS precisam do endereço completo em links e imagens.
   config.addFilter("absoluto", (html, url) => html.replace(/(\s(?:href|src)=")\/(?!\/)/g, `$1${url}/`));
@@ -68,7 +82,7 @@ export default function (config) {
         if (!lista.includes(post)) lista.push(post);
       }
     }
-    return [...etiquetas.values()].sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
+    return ordenarEtiquetas(etiquetas.values());
   });
 
   return {

@@ -24,6 +24,7 @@
   <nav id="menu" aria-label="Menu">
     <a href="/"><img src="/estatico/icones/inicio.svg" alt="" width="48" height="48">início</a>
     <a href="/arquivo/"><img src="/estatico/icones/arquivo.svg" alt="" width="48" height="48">arquivo</a>
+    <a href="/biblioteca/"><img src="/estatico/icones/biblioteca.svg" alt="" width="48" height="48">biblioteca</a>
     <a href="/livro-de-visitas/"><img src="/estatico/icones/livro-de-visitas.svg" alt="" width="48" height="48">livro de visitas</a>
   </nav>
 
@@ -32,7 +33,7 @@
       {{ content | safe }}
     </main>
 
-    <aside>
+    <aside class="esquerda">
       <section class="caixa">
         <h2>quem sou eu</h2>
         <div class="dentro">
@@ -52,23 +53,38 @@
       </section>
       {% endif %}
 
-      <section class="caixa">
-        <h2>arquivo</h2>
-        <ul class="dentro">
-          {% for mes in collections.meses %}
-          <li><a href="/arquivo/{{ mes.chave }}/">{{ mes.nome }}</a> ({{ mes.posts.length }})</li>
-          {% endfor %}
-        </ul>
-      </section>
-
       {% if collections.etiquetas.length %}
-      <section class="caixa menta">
+      <section class="caixa">
         <h2>assuntos</h2>
         <ul class="dentro">
-          {% for e in collections.etiquetas %}
+          {# Os 10 com mais posts (a coleção já vem nessa ordem). #}
+          {% for e in collections.etiquetas | head(10) %}
           <li><a href="/assunto/{{ e.chave }}/">{{ e.nome }}</a> ({{ e.posts.length }})</li>
           {% endfor %}
         </ul>
+      </section>
+      {% endif %}
+    </aside>
+
+    <aside class="direita">
+      {% if leituras.meta %}
+      {% set meta = leituras.meta %}
+      {% set feito = meta.lidos | porcentagem(meta.total) %}
+      <section class="caixa menta leituras">
+        <h2>leituras</h2>
+        <div class="dentro">
+          <p><b>Meta {{ meta.ano }}:</b> {{ meta.lidos }}/{{ meta.total }} livros</p>
+          <div class="progresso">
+            <div class="barra" role="progressbar" aria-label="Meta de leitura de {{ meta.ano }}" aria-valuemin="0" aria-valuemax="{{ meta.total }}" aria-valuenow="{{ meta.lidos }}"><span style="width: {{ feito }}%"></span></div>
+            <span class="porcentagem">{{ feito }}%</span>
+          </div>
+          {% if leituras["ultimo lido"] %}<p><b>último lido:</b> {{ leituras["ultimo lido"] }}</p>{% endif %}
+          {# Um livro só: "lendo". Mais de um: "lendo 1", "lendo 2"... #}
+          {% for livro in leituras.lendo | preenchidos %}
+          <p><b>lendo{% if loop.length > 1 %} {{ loop.index }}{% endif %}:</b> {{ livro }}</p>
+          {% endfor %}
+          <p class="ver-mais"><a href="/biblioteca/">ver biblioteca ›</a></p>
+        </div>
       </section>
       {% endif %}
     </aside>

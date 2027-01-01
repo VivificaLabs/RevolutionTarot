@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import { capaDe, idDoPin, incorporarPinterest, TAMANHO_PADRAO, tamanhoDoPin, resumoDe, semHtml, tagsDe } from "../filtros.js";
+import { capaDe, estrelas, idDoPin, opcoesBiblioteca, incorporarPinterest, ordenarEtiquetas, porcentagem, preenchidos, TAMANHO_PADRAO, tamanhoDoPin, resumoDe, semHtml, tagsDe } from "../filtros.js";
 
 const postCom = (data = {}, content = "") => ({ data, content });
 
@@ -150,5 +150,63 @@ describe("Pinterest", () => {
   test("se o link curto não abrir, fica como link normal", async (t) => {
     semAviso(t);
     assert.equal(await incorporarPinterest("https://pin.it/naoexiste", buscar), "https://pin.it/naoexiste");
+  });
+});
+
+describe("ordenarEtiquetas", () => {
+  const etiqueta = (nome, quantos) => ({ nome, posts: Array(quantos).fill({}) });
+
+  test("mais posts primeiro; empate em ordem alfabética", () => {
+    const ordem = ordenarEtiquetas([etiqueta("vida", 1), etiqueta("Música", 3), etiqueta("cinema", 1), etiqueta("ávila", 1), etiqueta("livros", 5)]);
+    assert.deepEqual(ordem.map((e) => e.nome), ["livros", "Música", "ávila", "cinema", "vida"]);
+  });
+});
+
+describe("porcentagem", () => {
+  test("arredonda e fica entre 0 e 100", () => {
+    assert.equal(porcentagem(0, 16), 0);
+    assert.equal(porcentagem(1, 16), 6);
+    assert.equal(porcentagem(8, 16), 50);
+    assert.equal(porcentagem(20, 16), 100);
+    assert.equal(porcentagem(-1, 16), 0);
+  });
+
+  test("não quebra com meta zerada ou vazia", () => {
+    assert.equal(porcentagem(3, 0), 0);
+    assert.equal(porcentagem("", ""), 0);
+  });
+});
+
+describe("preenchidos", () => {
+  test("tira itens vazios e aceita texto solto ou nada", () => {
+    assert.deepEqual(preenchidos(["a", "", "  ", "b"]), ["a", "b"]);
+    assert.deepEqual(preenchidos("um livro"), ["um livro"]);
+    assert.deepEqual(preenchidos(undefined), []);
+  });
+});
+
+describe("biblioteca", () => {
+  test("opções dos filtros: anos do mais novo, gêneros em ordem alfabética, tags das mais usadas", () => {
+    const livros = [
+      { ano: 2025, genero: "terror", tags: ["autoras", "contos"] },
+      { ano: 2026, genero: "romance", tags: ["autoras", ""] },
+      { ano: 2026, genero: "", tags: ["brasileiros"] },
+      { ano: 2024, genero: "contos" },
+    ];
+    assert.deepEqual(opcoesBiblioteca(livros), {
+      anos: [2026, 2025, 2024],
+      generos: ["contos", "romance", "terror"],
+      tags: ["autoras", "brasileiros", "contos"],
+    });
+    assert.deepEqual(opcoesBiblioteca(), { anos: [], generos: [], tags: [] });
+  });
+
+  test("estrelas de 1 a 5; sem nota ou nota inválida fica vazio", () => {
+    assert.equal(estrelas(4), "★★★★☆");
+    assert.equal(estrelas(5), "★★★★★");
+    assert.equal(estrelas("3"), "★★★☆☆");
+    assert.equal(estrelas(null), "");
+    assert.equal(estrelas(0), "");
+    assert.equal(estrelas(7), "");
   });
 });

@@ -1,7 +1,7 @@
 // Monta o blog com os posts de verdade e procura coisas quebradas:
 // links e imagens que não existem, posts sem página, cabeçalhos com erro.
 import assert from "node:assert/strict";
-import { readdirSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { after, before, describe, test } from "node:test";
 import { construir, limpar, principal, RAIZ, todos } from "./construir.js";
@@ -52,6 +52,20 @@ describe("blog de verdade", () => {
     for (const arquivo of site.paginasHtml()) {
       assert.doesNotMatch(site.ler(`/${arquivo}`), /undefined|\[object Object\]|NaN/, arquivo);
     }
+  });
+
+  test("biblioteca/livros.json: todo livro tem título, autor, capa e campos válidos", () => {
+    const livros = JSON.parse(readFileSync(join(RAIZ, "biblioteca", "livros.json"), "utf8"));
+    assert.ok(Array.isArray(livros), "o livros.json precisa ser uma lista: [ {...}, {...} ]");
+    livros.forEach((livro, i) => {
+      const qual = `livro ${i + 1} (${livro.titulo ?? "sem título"})`;
+      for (const campo of ["titulo", "autor", "capa"]) assert.ok(String(livro[campo] ?? "").trim(), `${qual}: falta "${campo}"`);
+      assert.ok(Number.isInteger(livro.ano), `${qual}: "ano" precisa ser um número, tipo 2026 (sem aspas)`);
+      assert.ok(livro.nota == null || [1, 2, 3, 4, 5].includes(livro.nota), `${qual}: "nota" vai de 1 a 5 (ou null)`);
+      assert.ok(typeof livro.favorito === "boolean", `${qual}: "favorito" é true ou false (sem aspas)`);
+      assert.ok(livro.tags == null || Array.isArray(livro.tags), `${qual}: "tags" é uma lista: ["uma", "outra"]`);
+      assert.ok(site.existe(livro.capa), `${qual}: não achei a capa ${livro.capa}`);
+    });
   });
 
   test("a caixa 'agorinha' tem data válida", () => {

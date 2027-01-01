@@ -1,0 +1,102 @@
+---
+layout: base.njk
+titulo: biblioteca
+permalink: /biblioteca/
+---
+{#
+  Os dados ficam em biblioteca/livros.json. Sem JavaScript, todas as abas e todos os livros
+  aparecem; o biblioteca.js liga as abas, os filtros e a janelinha da review.
+#}
+<h1>biblioteca</h1>
+<p>Tudo o que eu li, ouvi e assisti (e o que achei disso 👀).</p>
+
+<div class="abas" role="tablist" aria-label="Seções da biblioteca" hidden>
+  <a role="tab" href="#livros" id="aba-livros" aria-controls="livros">livros</a>
+  <a role="tab" href="#posts" id="aba-posts" aria-controls="posts">posts</a>
+  <a role="tab" href="#podcasts" id="aba-podcasts" aria-controls="podcasts">podcasts</a>
+  <a role="tab" href="#filmes" id="aba-filmes" aria-controls="filmes">filmes</a>
+</div>
+
+<section class="painel" id="livros" role="tabpanel" aria-labelledby="aba-livros">
+  <h2 class="painel-titulo">livros</h2>
+  {% set op = biblioteca.opcoes %}
+  <form class="filtros" hidden>
+    <label>ano
+      <select name="ano">
+        <option value="">todos</option>
+        {% for ano in op.anos %}<option>{{ ano }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>gênero
+      <select name="genero">
+        <option value="">todos</option>
+        {% for genero in op.generos %}<option>{{ genero }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>nota
+      <select name="nota">
+        <option value="">qualquer</option>
+        <option value="5">★★★★★</option>
+        <option value="4">4 ou mais</option>
+        <option value="3">3 ou mais</option>
+        <option value="2">2 ou mais</option>
+      </select>
+    </label>
+    <label class="so-favoritos"><input type="checkbox" name="favorito"> só favoritos ♥</label>
+    {% if op.tags.length %}
+    <fieldset class="tags">
+      <legend>tags</legend>
+      {% for tag in op.tags %}<label><input type="checkbox" name="tag" value="{{ tag }}"><span>{{ tag }}</span></label>{% endfor %}
+    </fieldset>
+    {% endif %}
+    <p class="contagem"><span aria-live="polite"><b>{{ biblioteca.livros.length }}</b> livros</span> <button type="reset">limpar filtros</button></p>
+  </form>
+
+  <ul class="estante">
+    {% for livro in biblioteca.livros %}
+    {% set nota = livro.nota | estrelas %}
+    <li class="livro" data-ano="{{ livro.ano }}" data-genero="{{ livro.genero }}" data-nota="{{ livro.nota or 0 }}" data-favorito="{{ 'sim' if livro.favorito else 'nao' }}" data-tags="{{ livro.tags | preenchidos | join('|') }}">
+      <button type="button" class="livro-capa"{% if not livro.review %} aria-disabled="true"{% endif %}>
+        <img src="{{ livro.capa }}" alt="" loading="lazy">
+        {% if livro.favorito %}<span class="favorito" title="favorito">♥</span>{% endif %}
+        <span class="livro-info">
+          <b>{{ livro.titulo }}</b>
+          <span>{{ livro.autor }}</span>
+          <span class="estrelas">{{ nota or "sem nota" }}</span>
+          <span class="tem-review">{{ "✎ tem review! clique" if livro.review else "sem review" }}</span>
+        </span>
+      </button>
+      {% if livro.review %}
+      <template class="review">
+        <h2>{{ livro.titulo }}</h2>
+        <p class="review-sub">{{ livro.autor }}{% if nota %} · <span class="estrelas">{{ nota }}</span>{% endif %}</p>
+        <div class="texto"><p>{{ livro.review | safe }}</p></div>
+      </template>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  <p class="nada" hidden>Nenhum livro com esses filtros 😢</p>
+</section>
+
+<section class="painel" id="posts" role="tabpanel" aria-labelledby="aba-posts">
+  <h2 class="painel-titulo">posts</h2>
+  <p class="em-construcao">🚧 em construção! volte em breve 🚧</p>
+</section>
+
+<section class="painel" id="podcasts" role="tabpanel" aria-labelledby="aba-podcasts">
+  <h2 class="painel-titulo">podcasts</h2>
+  <p class="em-construcao">🚧 em construção! volte em breve 🚧</p>
+</section>
+
+<section class="painel" id="filmes" role="tabpanel" aria-labelledby="aba-filmes">
+  <h2 class="painel-titulo">filmes</h2>
+  <p class="em-construcao">🚧 em construção! volte em breve 🚧</p>
+</section>
+
+<dialog class="janela-review" aria-label="Review">
+  <div class="janela-barra"><span>review.txt</span><button type="button" class="fechar" aria-label="Fechar">✕</button></div>
+  <div class="janela-corpo"></div>
+</dialog>
+
+<script src="/estatico/biblioteca.js" defer></script>
