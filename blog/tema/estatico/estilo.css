@@ -102,6 +102,12 @@ ul.dentro li::before { content: ""; position: absolute; left: 0; top: calc(.8em 
 .texto table.livro td:last-child::before { content: "★ minha review ★"; display: block; margin: -8px -8px 8px; padding: 2px 8px; font: 12px/1.5 var(--pixel); color: var(--texto); background: var(--menta); border-bottom: 1px dashed var(--menta-forte); }
 .texto table.livro td:last-child p { margin: 0 0 8px; }
 .texto table.livro td:last-child p:last-child { margin-bottom: 0; }
+/* Lista de dicas com emoji: <div class="lista"> (ou <div class="lista" data-titulo="...">), um item por parágrafo */
+.texto .lista { margin: 16px 0 20px; border: 2px solid var(--lavanda); background: var(--lavandinha); box-shadow: 4px 4px 0 rgba(91,63,168,0.18); }
+.texto .lista[data-titulo]::before { content: "★ " attr(data-titulo) " ★"; display: block; padding: 2px 10px; font: 12px/1.5 var(--pixel); background: var(--menta); border-bottom: 1px dashed var(--menta-forte); }
+.texto .lista p { margin: 0; padding: 8px 12px; }
+.texto .lista p + p { border-top: 1px dashed var(--lavanda); }
+.texto .lista p:nth-of-type(even) { background: var(--branco); }
 
 .rodape { display: flex; flex-wrap: wrap; gap: 2px 16px; padding: 6px 10px; font-size: 11px; background: var(--lavandinha); border: 1px solid var(--lavanda-claro); }
 .rodape:not(:has(*)) { display: none; }

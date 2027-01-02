@@ -29,6 +29,18 @@ Imagens vão na pasta `imagens` e entram no post assim: `![descrição](/imagens
 
 Vídeos e pins do Pinterest: cole o link sozinho numa linha, sem mais nada nela. Pode ser o link curto do botão "compartilhar" (`https://pin.it/1JShgMVFc`) ou o completo (`https://www.pinterest.com/pin/633248397598161927/`). No post, ele vira o vídeo. Se o link estiver no meio de uma frase, ele continua sendo um link normal.
 
+Lista de dicas com emoji (vira uma caixinha lavanda, com uma linha pontilhada entre os itens): coloque a lista dentro de `<div class="lista">` e deixe **uma linha em branco** entre cada item e também depois do `<div>` e antes do `</div>`. Para ter um título na caixa, use `<div class="lista" data-titulo="minhas dicas">`.
+
+```md
+<div class="lista">
+
+🤖 Primeiro item.
+
+🧠 Segundo item.
+
+</div>
+```
+
 ### Página inicial
 
 A página inicial não mostra o post inteiro. Ela mostra uma chamada com título, foto de capa e resumo, e o link leva pro post completo. São 10 posts por página, e depois disso aparecem os números das páginas.
